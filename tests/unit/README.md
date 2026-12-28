@@ -17,6 +17,7 @@ Tests rapides de la logique (Vitest).
 | `recorder.test.ts` | Enregistrement : morceaux, refus, erreurs | Ibra Le Jorgo | 28/12/2026 |
 | `photo.test.ts` | Vérification d’une photo reçue | Ibra Le Jorgo | 28/12/2026 |
 | `prompt.test.ts` | Texte à lire : partage, conflits, défilement | Ibra Le Jorgo | 28/12/2026 |
+| `obs.test.ts` | Lien OBS : secret à part, regarder seulement, nouvel essai | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -26,6 +27,7 @@ Tests rapides de la logique (Vitest).
 - **28/12/2026** : 108 tests.
 - **28/12/2026** : 114 tests.
 - **28/12/2026** : 121 tests.
+- **28/12/2026** : 134 tests.
 
 ## Décisions
 

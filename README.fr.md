@@ -19,20 +19,30 @@ caméra → compression  ── WebRTC ──→  image → (traitements) → é
 - Le site sert seulement à charger la page.
 - Des relais publics aident les deux appareils à se trouver, avec des données chiffrées ([Trystero](https://github.com/dmotz/trystero)). Internet est donc nécessaire au moment de se relier.
 - L'image et le son ne passent jamais par ces relais. Eux et un service de Cloudflare voient seulement l'adresse internet des appareils.
+- Le lien d'OBS a son propre secret et permet seulement de regarder. Il est gardé dans ton navigateur si tu t'en sers ; « Ne plus utiliser OBS » l'efface.
 - Le QR code et le lien contiennent le secret : ne les montre pas en public.
 - Personne ne peut ouvrir à distance une caméra ou un micro que tu n'as pas ouvert toi-même.
 
 ## Limites
 
-- Ce n'est pas une webcam pour Zoom ou Meet : un site ne peut pas en créer une. [OmniCam](https://github.com/Orest-Z/OmniCam) le fait.
+- Ce n'est pas une webcam pour Zoom ou Meet : un site ne peut pas en créer une. La caméra virtuelle d'OBS, ou [OmniCam](https://github.com/Orest-Z/OmniCam), le peut.
 - Prévu pour deux appareils sur le même wifi. Ailleurs, certains réseaux bloquent la liaison directe.
+- OBS reçoit l'image depuis la page qui l'affiche : garde-la ouverte. Le bouton OBS apparaît seulement sur un écran large.
 - Une vidéo, un son ou une photo reste dans la page jusqu'à ce que tu appuies sur « Sauver ». Fermer la page avant le fait perdre.
 - Le texte à lire reste dans la page : il disparaît si on recharge l'appareil qui affiche.
 - Pendant le développement, recharge la page pour voir un changement : la mise à jour automatique est coupée pour ne pas perdre de vidéo.
 
+## Utiliser l'image dans OBS
+
+1. Pendant le direct, appuie sur « Envoyer vers OBS » et copie le lien.
+2. Dans OBS, ajoute une source « Navigateur web » et colle le lien dans « URL ». Largeur 1920, hauteur 1080.
+3. Coche « Contrôler l'audio via OBS » pour avoir le son.
+
+Les boutons et le texte à lire n'apparaissent jamais. Caméra éteinte, la source est transparente.
+
 ## Mise en ligne
 
-Chaque envoi sur `main` lance les tests, puis publie le site sur https://jorgo69.github.io/filme-moi/. Dans les réglages du dépôt, **Pages → Source** doit être sur **GitHub Actions**.
+Chaque envoi sur `main` lance les tests, puis publie le site sur https://jorgo69.github.io/filme-moi/. Un changement dans les guides seuls (`.md`, `docs/`) ne republie rien. Dans les réglages du dépôt, **Pages → Source** doit être sur **GitHub Actions**.
 
 ## Lancer
 
@@ -75,7 +85,9 @@ Toute aide est la bienvenue, en français ou en anglais : [CONTRIBUTING.fr.md](C
 - [x] 5. Photo
 - [x] 6. Texte à lire pendant qu'on filme
 - [x] 7. Mise en ligne
-- [ ] 8. Lien OBS, PWA, traitement d'image
+- [x] 8. Lien OBS
+- [ ] 9. Installation comme une application (PWA)
+- [ ] 10. Traitement d'image : luminosité, zoom, fond
 
 ## Licence
 

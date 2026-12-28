@@ -2,11 +2,16 @@
 # @ Email: 99897800+Jorgo69@users.noreply.github.com
 # @ Create Time: Lundi 28 Décembre 2026 17:46
 # @ Description: Teste le site, puis le publie sur GitHub Pages si tout passe
+# @ Modified by: Ibra Le Jorgo
+# @ Email: 99897800+Jorgo69@users.noreply.github.com
+# @ Modified time: Lundi 28 Décembre 2026 18:48
 name: Mise en ligne
 
 on:
   push:
     branches: [main]
+    # Un changement dans les guides seuls ne change pas le site : inutile de le republier
+    paths-ignore: ['**.md', 'docs/**', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
   # Permet aussi de relancer à la main depuis l'onglet « Actions »
   workflow_dispatch:
 

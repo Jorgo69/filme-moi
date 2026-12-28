@@ -18,16 +18,17 @@ flowchart LR
   relays -. "only to find each other" .- useViewer
 ```
 
-## The two roles
+## The roles
 
-The same page plays both roles. `App.vue` reads the address:
+The same page plays every role. `App.vue` reads the address:
 
 | Address | Role | Page | Logic |
 |---|---|---|---|
 | no invitation | **viewer**: shows, records, keeps the files | `ViewerPage.vue` | `useViewer.ts` |
 | `#/t/<room>.<secret>` | **source**: films | `SourcePage.vue` | `useSource.ts` |
+| `#/o/<room>.<secret>` | **OBS**: shows only the picture and plays the sound | `ObsPage.vue` | `useObsOutput.ts` |
 
-Both have the same buttons. A button acts on its own device, or sends a request to the other one.
+Viewer and source have the same buttons. A button acts on its own device, or sends a request to the other one.
 
 ## From opening the page to the live picture
 
@@ -46,6 +47,20 @@ sequenceDiagram
 ```
 
 The room and the secret are after the `#`: browsers never send that part to the website.
+
+## The OBS link
+
+```mermaid
+flowchart LR
+  source[Source] -- "first link" --> viewer[Viewer]
+  viewer -- "second link, other room and secret" --> obs[Page inside OBS]
+```
+
+- **The viewer relays** (`useObs.ts`). The phone sends nothing more, and its link still accepts two devices only.
+- **Watching only.** The viewer ignores everything that comes from the OBS link.
+- **Same link every time.** It is kept in `localStorage`, only after the person asks for it.
+- **It retries alone** (`keepLink.ts`): nobody is there to reload a page inside OBS.
+- **Nothing is written on the OBS page**, not even an error: it would appear in the video. The OBS menu of the viewer shows the state.
 
 ## Folders
 

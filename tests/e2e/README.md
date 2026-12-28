@@ -11,6 +11,7 @@ Deux appareils simulés, dans deux sessions séparées (Playwright).
 | `helpers.ts` | Gestes communs aux essais | Ibra Le Jorgo | 28/12/2026 |
 | `photo.spec.ts` | Photo depuis les deux appareils | Ibra Le Jorgo | 28/12/2026 |
 | `prompt.spec.ts` | Texte écrit sur un appareil, lu sur l’autre | Ibra Le Jorgo | 28/12/2026 |
+| `obs.spec.ts` | Troisième page reliée comme OBS | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -21,6 +22,7 @@ Deux appareils simulés, dans deux sessions séparées (Playwright).
 - **28/12/2026** : 8 essais : ajout de la photo.
 - **28/12/2026** : 9 essais : ajout du texte à lire.
 - **28/12/2026** : site testé dans un sous-dossier avec sa protection, comme en ligne.
+- **28/12/2026** : 10 essais : ajout d’OBS. Vérifié aussi une fois dans le vrai OBS 33.0.3 (Linux), avec une fausse caméra.
 
 ## Décisions
 

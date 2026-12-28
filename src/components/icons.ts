@@ -5,7 +5,7 @@
  * @ Description: Les seules icônes utilisées, importées une par une
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:24
+ * @ Modified time: Lundi 28 Décembre 2026 18:41
  */
 // Importer « pulsoicon-vue » en entier charge 10 380 icônes (33 Mo) pendant le développement
 export { Camera } from 'pulsoicon-vue/icons/camera';
@@ -14,6 +14,7 @@ export { Copy } from 'pulsoicon-vue/icons/copy';
 export { Maximize } from 'pulsoicon-vue/icons/maximize';
 export { Mic } from 'pulsoicon-vue/icons/mic';
 export { MicOff } from 'pulsoicon-vue/icons/mic-off';
+export { MonitorUp } from 'pulsoicon-vue/icons/monitor-up';
 export { Pause } from 'pulsoicon-vue/icons/pause';
 export { Play } from 'pulsoicon-vue/icons/play';
 export { Power } from 'pulsoicon-vue/icons/power';

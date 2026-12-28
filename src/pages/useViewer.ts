@@ -5,7 +5,7 @@
  * @ Description: Logique de l'appareil qui affiche : attendre l'autre, recevoir, commander
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:24
+ * @ Modified time: Lundi 28 Décembre 2026 18:41
  */
 import { computed, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue';
 import { createInvite, inviteUrl } from '../link/invite';
@@ -16,6 +16,7 @@ import { useOwnMic } from '../media/useOwnMic';
 import { useRecorder } from '../media/useRecorder';
 import { useTakes } from '../media/useTakes';
 import { useWakeLock } from '../media/useWakeLock';
+import { useObs } from './useObs';
 import { usePrompt } from './usePrompt';
 import { useSound } from './useSound';
 
@@ -43,6 +44,7 @@ export function useViewer() {
   // Compte les photos reçues : chaque nouvelle photo fait un flash
   const photoCount = ref(0);
   const prompt = usePrompt('viewer', ask);
+  const obs = useObs({ stream, own: own.stream, camera });
   const wakeLock = useWakeLock(() => recorder.recording.value);
 
   const link = openLink(invite, {
@@ -126,7 +128,10 @@ export function useViewer() {
   const sound = useSound({ mine: own.on, theirs: theirMic, setMine: own.set, askTheirs: (on) => ask({ type: 'mic', on }) });
 
   // Quitter proprement : l'autre appareil le voit tout de suite au lieu d'attendre une coupure
-  const close = (): void => void link.close();
+  const close = (): void => {
+    obs.close();
+    void link.close();
+  };
   window.addEventListener('pagehide', close);
   onScopeDispose(() => {
     window.removeEventListener('pagehide', close);
@@ -142,6 +147,7 @@ export function useViewer() {
     recorder,
     takes,
     prompt,
+    obs,
     photoCount: readonly(photoCount),
     takePhoto: () => ask({ type: 'photo' }),
     theirMic: readonly(theirMic),

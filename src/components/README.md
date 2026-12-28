@@ -24,6 +24,7 @@ Le design system : des composants simples.
 | `UiMenu.vue` | Panneau commun aux menus, un seul ouvert à la fois | Ibra Le Jorgo | 28/12/2026 |
 | `PromptMenu.vue` | Écrire et régler le texte à lire | Ibra Le Jorgo | 28/12/2026 |
 | `PromptView.vue` | Le texte affiché en haut de l’écran | Ibra Le Jorgo | 28/12/2026 |
+| `ObsMenu.vue` | Menu OBS : copier, changer ou effacer le lien | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -33,6 +34,7 @@ Le design system : des composants simples.
 - **28/12/2026** : enregistrement.
 - **28/12/2026** : photo, liste plus compacte avec le plus récent en haut.
 - **28/12/2026** : texte à lire.
+- **28/12/2026** : menu OBS.
 
 ## Décisions
 

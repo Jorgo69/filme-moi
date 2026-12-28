@@ -5,13 +5,14 @@
   @ Description: Page de l'appareil qui affiche : invitation, puis direct
   @ Modified by: Ibra Le Jorgo
   @ Email: 99897800+Jorgo69@users.noreply.github.com
-  @ Modified time: Lundi 28 Décembre 2026 17:24
+  @ Modified time: Lundi 28 Décembre 2026 18:41
 -->
 <script setup lang="ts">
 import { Maximize, Volume2, VolumeX } from '../components/icons';
 import { computed, ref } from 'vue';
 import CopyLink from '../components/CopyLink.vue';
 import LiveControls from '../components/LiveControls.vue';
+import ObsMenu from '../components/ObsMenu.vue';
 import PhotoFlash from '../components/PhotoFlash.vue';
 import PromptView from '../components/PromptView.vue';
 import RecBadge from '../components/RecBadge.vue';
@@ -26,7 +27,7 @@ import { useClock } from '../media/useClock';
 import { useLevel } from '../media/useLevel';
 import { useViewer } from './useViewer';
 
-const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
+const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, obs, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
 const stage = ref<HTMLElement | null>(null);
 
 // Muet au départ : les deux appareils sont souvent côte à côte, le son sifflerait
@@ -117,6 +118,8 @@ function toggleFullscreen(): void {
           <VolumeX v-if="muted" /><Volume2 v-else />
         </UiIconButton>
         <UiIconButton :label="t.fullscreen" @click="toggleFullscreen"><Maximize /></UiIconButton>
+        <!-- OBS tourne sur un ordi : inutile sur un petit écran -->
+        <ObsMenu class="hidden md:block" :control="obs" />
       </LiveControls>
     </div>
   </main>

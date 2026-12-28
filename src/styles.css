@@ -3,6 +3,9 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 15:08
  * @ Description: Couleurs et règles communes du design system
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 18:41
  */
 @import 'tailwindcss';
 
@@ -21,6 +24,8 @@
 @layer base {
   html, body, #app { height: 100%; }
   body { background: var(--color-ground); color: var(--color-ink); color-scheme: dark; }
+  /* Dans OBS, seule l'image doit se voir : tout le reste est transparent. */
+  html:has(.obs-page), body:has(.obs-page) { background: transparent; color-scheme: normal; }
   :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
 }
 

@@ -15,6 +15,7 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 - Front or back camera, or sound only
 - Sound from one device, the other, both or none
 - Recording and photos, started from either device, saved as files
+- The picture and the sound in OBS, with a link to paste once
 - A text to read while filming, scrolling at reading speed, never in the video
 - English and French
 
@@ -22,14 +23,24 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 
 - Picture and sound go straight from one device to the other (WebRTC). They never pass through a server of ours: there is none.
 - Public relays help the two devices find each other, with encrypted data ([Trystero](https://github.com/dmotz/trystero)). They and a Cloudflare service see the internet address of the devices, nothing else.
+- The OBS link has its own secret and only allows watching. It is kept in your browser if you use it; "Stop using OBS" erases it.
 - The QR code and the link contain the secret: do not show them in public.
 - Nobody can open from a distance a camera or a microphone that you did not open yourself.
 
 ## Limits
 
-- It is not a webcam for Zoom or Meet: a website cannot create one. [OmniCam](https://github.com/Orest-Z/OmniCam) does.
+- It is not a webcam for Zoom or Meet: a website cannot create one. The virtual camera of OBS, or [OmniCam](https://github.com/Orest-Z/OmniCam), can.
 - Made for two devices on the same Wi-Fi. Elsewhere, some networks block the direct link.
+- OBS receives the picture from the page that shows it: keep that page open. The OBS button appears on wide screens only.
 - A recording or a photo stays in the page until you press "Save". Closing the page before loses it.
+
+## Use it in OBS
+
+1. While live, press the "Send to OBS" button and copy the link.
+2. In OBS, add a "Browser" source and paste the link in "URL". Width 1920, height 1080.
+3. Tick "Control audio via OBS" to get the sound.
+
+The buttons and the text to read never appear. When the camera is off, the source is transparent.
 
 ## Run it
 
@@ -56,7 +67,7 @@ Help is welcome, in English or in French.
 - [x] Choice of the sound
 - [x] Recording and photos
 - [x] Text to read while filming
-- [ ] A link to use the picture in OBS
+- [x] A link to use the picture in OBS
 - [ ] Install as an app (PWA)
 - [ ] Picture settings: brightness, zoom, background
 

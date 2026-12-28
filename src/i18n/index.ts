@@ -5,7 +5,7 @@
  * @ Description: Textes en français et en anglais, choisis selon le navigateur
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:46
+ * @ Modified time: Lundi 28 Décembre 2026 18:48
  */
 import type { LinkProblem } from '../link/link';
 import type { MediaProblem } from '../media/media';
@@ -20,7 +20,7 @@ const en = {
   copy: 'Copy the link',
   copied: 'Link copied',
   copyFailed: 'Copy failed. Scan the code instead.',
-  privacy: 'Picture and sound go straight from one device to the other. Nothing is stored unless you record. Public services help them find each other: they see your internet address, never the picture or the sound.',
+  privacy: 'Picture and sound go straight from one device to the other. Nothing is stored, except what you record and the OBS link if you use it. Public services help them find each other: they see your internet address, never the picture or the sound.',
   waiting: 'Waiting for the other device',
   linked: 'Device connected',
   live: 'Live',
@@ -65,6 +65,20 @@ const en = {
   promptSpeed: 'Speed',
   promptSize: 'Letter size',
   promptNotRecorded: 'The text never appears in the video.',
+  obsMenu: 'Send to OBS',
+  obsTitle: 'Use the picture in OBS',
+  obsSteps: ['Copy the link.', 'In OBS, add a “Browser” source.', 'Paste the link in “URL”. Width 1920, height 1080.', 'Tick “Control audio via OBS”.'],
+  obsWaiting: 'Waiting for OBS',
+  obsLinked: 'OBS connected',
+  obsNote: 'Keep this page open. The link stays the same next time. Anyone who has it can watch: do not show it.',
+  obsRenew: 'New link',
+  obsForget: 'Stop using OBS',
+  obsCopyFailed: 'Copy failed. Try again.',
+  obsProblems: {
+    full: 'The OBS link is already in use elsewhere. Trying again.',
+    blocked: 'OBS was found but could not connect. Trying again.',
+    offline: 'No internet. It is needed for a moment, to connect OBS.',
+  } as Record<LinkProblem, string>,
   takes: 'Recordings',
   photo: 'Take a photo',
   photoTaken: 'Photo taken',
@@ -106,7 +120,7 @@ const fr: Texts = {
   copy: 'Copier le lien',
   copied: 'Lien copié',
   copyFailed: 'La copie a échoué. Scanne le code.',
-  privacy: 'L’image et le son vont directement d’un appareil à l’autre. Rien n’est gardé, sauf si tu enregistres. Des services publics les aident à se trouver : ils voient ton adresse internet, jamais l’image ni le son.',
+  privacy: 'L’image et le son vont directement d’un appareil à l’autre. Rien n’est gardé, sauf tes enregistrements et le lien OBS si tu t’en sers. Des services publics les aident à se trouver : ils voient ton adresse internet, jamais l’image ni le son.',
   waiting: 'En attente de l’autre appareil',
   linked: 'Appareil relié',
   live: 'En direct',
@@ -151,6 +165,20 @@ const fr: Texts = {
   promptSpeed: 'Vitesse',
   promptSize: 'Taille des lettres',
   promptNotRecorded: 'Le texte n’apparaît jamais dans la vidéo.',
+  obsMenu: 'Envoyer vers OBS',
+  obsTitle: 'Utiliser l’image dans OBS',
+  obsSteps: ['Copie le lien.', 'Dans OBS, ajoute une source « Navigateur web ».', 'Colle le lien dans « URL ». Largeur 1920, hauteur 1080.', 'Coche « Contrôler l’audio via OBS ».'],
+  obsWaiting: 'En attente d’OBS',
+  obsLinked: 'OBS relié',
+  obsNote: 'Garde cette page ouverte. Le lien reste le même la prochaine fois. Toute personne qui l’a peut regarder : ne le montre pas.',
+  obsRenew: 'Nouveau lien',
+  obsForget: 'Ne plus utiliser OBS',
+  obsCopyFailed: 'La copie a échoué. Réessaie.',
+  obsProblems: {
+    full: 'Le lien OBS sert déjà ailleurs. Nouvel essai en cours.',
+    blocked: 'OBS est trouvé mais n’arrive pas à se relier. Nouvel essai en cours.',
+    offline: 'Pas d’internet. Il en faut un court instant pour relier OBS.',
+  },
   takes: 'Enregistrements',
   photo: 'Prendre une photo',
   photoTaken: 'Photo prise',

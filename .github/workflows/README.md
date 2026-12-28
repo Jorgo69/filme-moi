@@ -12,6 +12,7 @@ Tâches lancées automatiquement par GitHub.
 ## Historique
 
 - **28/12/2026** : première version.
+- **28/12/2026** : les guides seuls ne republient plus le site.
 
 ## Décisions
 

@@ -14,6 +14,9 @@ Les deux pages et leur logique.
 | `usePhoto.ts` | Photo à la demande des deux appareils | Ibra Le Jorgo | 28/12/2026 |
 | `usePrompt.ts` | Texte à lire, partagé entre les deux appareils | Ibra Le Jorgo | 28/12/2026 |
 | `usePromptScroll.ts` | Défilement à la vitesse de lecture | Ibra Le Jorgo | 28/12/2026 |
+| `ObsPage.vue` | Page ouverte dans OBS : image et son seulement | Ibra Le Jorgo | 28/12/2026 |
+| `useObsOutput.ts` | Logique de la page ouverte dans OBS | Ibra Le Jorgo | 28/12/2026 |
+| `useObs.ts` | Renvoie l’image et le son vers OBS | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -23,9 +26,11 @@ Les deux pages et leur logique.
 - **28/12/2026** : enregistrement commandé depuis les deux appareils.
 - **28/12/2026** : photo.
 - **28/12/2026** : texte à lire.
+- **28/12/2026** : lien OBS.
 
 ## Décisions
 
+- **L’appareil qui affiche renvoie l’image à OBS** par une liaison à part : le téléphone n’envoie rien de plus, et ce lien ne permet pas de commander.
 - **Vitesse en mots par minute** : le rythme reste le même si on change la taille des lettres ou d’écran.
 - **Texte partagé avec un numéro de version** : le dernier changement gagne, et un appareil qui revient retrouve le texte.
 - **« Arrêter » garde la liaison.** Quitter puis revenir repassait par les relais publics, qui imposent parfois une minute d’attente.
