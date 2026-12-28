@@ -84,6 +84,11 @@ const READY_MS = 800;
 export function openMixer(): Mixer {
   const context = new AudioContext();
   const output = context.createMediaStreamDestination();
+  // Un silence permanent : sans aucun micro, la piste ne donnerait rien et la vidéo attendrait le son pour commencer
+  const silence = context.createConstantSource();
+  silence.offset.value = 0;
+  silence.connect(output);
+  silence.start();
   let inputs: MediaStreamAudioSourceNode[] = [];
 
   return {

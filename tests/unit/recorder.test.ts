@@ -43,12 +43,14 @@ class FakeRecorder extends EventTarget {
 let allowed = true;
 const scopes: ReturnType<typeof effectScope>[] = [];
 const connect = vi.fn();
+const silence = vi.fn();
 const live = (...kinds: ('video' | 'audio')[]) => new LiveStream(kinds.map((kind) => new FakeTrack(kind)));
 
 beforeEach(() => {
   allowed = true;
   FakeRecorder.all = [];
   connect.mockClear();
+  silence.mockClear();
   vi.useFakeTimers();
   vi.stubGlobal('MediaStream', LiveStream);
   vi.stubGlobal('MediaRecorder', FakeRecorder);
@@ -58,6 +60,7 @@ beforeEach(() => {
     resume = () => (allowed ? Promise.resolve(void (this.state = 'running')) : new Promise(() => {}));
     close = async () => {};
     createMediaStreamDestination = () => ({ stream: live('audio') });
+    createConstantSource = () => ({ offset: { value: 1 }, connect: silence, start: silence });
     createMediaStreamSource = (stream: unknown) => ({ connect: () => connect(stream), disconnect: () => {} });
   });
 });
@@ -120,6 +123,12 @@ describe('useRecorder', () => {
     recorder.stop();
     expect(takes.list.value).toMatchObject([{ kind: 'video', seconds: 3, bytes: 3, saved: false }]);
     expect(recorder.problem.value).toBeNull();
+  });
+
+  it('gives a sound track even without any microphone', async () => {
+    // Sans ce silence, le navigateur attend le son et la vidéo ne commence qu'à la fin
+    await setup(live('video')).recorder.start();
+    expect([connect.mock.calls.length, silence.mock.calls.length]).toEqual([0, 2]);
   });
 
   it('does nothing without a live stream, and never records twice', async () => {
