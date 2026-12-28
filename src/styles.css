@@ -1,0 +1,29 @@
+/**
+ * @ Author: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Create Time: Lundi 28 Décembre 2026 15:08
+ * @ Description: Couleurs et règles communes du design system
+ */
+@import 'tailwindcss';
+
+/* Une seule couleur d'accent (l'action), une seule couleur d'état (en direct). */
+@theme {
+  --color-ground: #12110f;
+  --color-surface: #1d1b18;
+  --color-line: #36322c;
+  --color-ink: #f6f1e7;
+  --color-muted: #b0a797;
+  --color-accent: #ffb547;
+  --color-live: #5fd38d;
+  --color-danger: #ff8370;
+}
+
+@layer base {
+  html, body, #app { height: 100%; }
+  body { background: var(--color-ground); color: var(--color-ink); color-scheme: dark; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

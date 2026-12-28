@@ -1,0 +1,17 @@
+name: Idea / Idée
+description: Suggest an improvement / Proposer une amélioration
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do? / Que voudrais-tu faire ?
+      description: Describe the need before the solution. / Décris le besoin avant la solution.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help / Aide
+      options:
+        - label: I would like to work on it / J'aimerais m'en occuper

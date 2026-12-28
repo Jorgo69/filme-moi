@@ -1,0 +1,26 @@
+# @ Author: Ibra Le Jorgo
+# @ Email: 99897800+Jorgo69@users.noreply.github.com
+# @ Create Time: Lundi 28 Décembre 2026 17:55
+# @ Description: Vérifie chaque pull request, sans rien publier
+name: Tests
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build

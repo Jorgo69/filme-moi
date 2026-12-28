@@ -1,0 +1,56 @@
+# @ Author: Ibra Le Jorgo
+# @ Email: 99897800+Jorgo69@users.noreply.github.com
+# @ Create Time: Lundi 28 Décembre 2026 17:46
+# @ Description: Teste le site, puis le publie sur GitHub Pages si tout passe
+name: Mise en ligne
+
+on:
+  push:
+    branches: [main]
+  # Permet aussi de relancer à la main depuis l'onglet « Actions »
+  workflow_dispatch:
+
+# Aucun droit par défaut : chaque tâche demande seulement ce qu'il lui faut
+permissions: {}
+
+# Deux envois rapprochés : on laisse finir la publication en cours, puis on publie le plus récent
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # « ci » installe exactement les versions testées ici
+      - run: npm ci
+      - run: npm test
+      # Vérifie aussi les types
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

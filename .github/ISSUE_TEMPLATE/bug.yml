@@ -1,0 +1,33 @@
+name: Bug / Problème
+description: Something does not work / Quelque chose ne marche pas
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens? / Que se passe-t-il ?
+      description: What you did, what you expected, what you saw. / Ce que tu as fait, ce que tu attendais, ce que tu as vu.
+    validations:
+      required: true
+  - type: input
+    id: viewer
+    attributes:
+      label: Device that shows / Appareil qui affiche
+      placeholder: Ubuntu 24.04, Chrome 143
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Device that films / Appareil qui filme
+      placeholder: Android 15, Chrome 143
+    validations:
+      required: true
+  - type: dropdown
+    id: network
+    attributes:
+      label: Same Wi-Fi? / Même wifi ?
+      options: ["Yes / Oui", "No / Non", "I don't know / Je ne sais pas"]
+  - type: markdown
+    attributes:
+      value: "⚠️ Hide the QR code and the link in your screenshots. / Cache le QR code et le lien sur tes captures."

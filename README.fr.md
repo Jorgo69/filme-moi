@@ -1,0 +1,82 @@
+# Filme-moi
+
+[English](README.md) · **[Ouvrir l'application](https://jorgo69.github.io/filme-moi/)**
+
+Utilise un autre appareil comme caméra ou comme micro, dans le navigateur. Deux ordis, deux téléphones, ou un de chaque. Rien à installer, aucun compte.
+
+1. Ouvre la page sur l'appareil qui affiche : un QR code et un lien apparaissent.
+2. Scanne le code, ou ouvre le lien, sur l'autre appareil.
+3. Choisis « Filmer » ou « Son seul », puis d'où vient le son : un appareil, l'autre, les deux ou aucun. Ça arrive en direct, avec les mêmes boutons des deux côtés.
+
+## Comment ça marche
+
+```
+Appareil qui filme                       Appareil qui affiche
+caméra → compression  ── WebRTC ──→  image → (traitements) → écran
+                       liaison directe
+```
+
+- Le site sert seulement à charger la page.
+- Des relais publics aident les deux appareils à se trouver, avec des données chiffrées ([Trystero](https://github.com/dmotz/trystero)). Internet est donc nécessaire au moment de se relier.
+- L'image et le son ne passent jamais par ces relais. Eux et un service de Cloudflare voient seulement l'adresse internet des appareils.
+- Le QR code et le lien contiennent le secret : ne les montre pas en public.
+- Personne ne peut ouvrir à distance une caméra ou un micro que tu n'as pas ouvert toi-même.
+
+## Limites
+
+- Ce n'est pas une webcam pour Zoom ou Meet : un site ne peut pas en créer une. [OmniCam](https://github.com/Orest-Z/OmniCam) le fait.
+- Prévu pour deux appareils sur le même wifi. Ailleurs, certains réseaux bloquent la liaison directe.
+- Une vidéo, un son ou une photo reste dans la page jusqu'à ce que tu appuies sur « Sauver ». Fermer la page avant le fait perdre.
+- Le texte à lire reste dans la page : il disparaît si on recharge l'appareil qui affiche.
+- Pendant le développement, recharge la page pour voir un changement : la mise à jour automatique est coupée pour ne pas perdre de vidéo.
+
+## Mise en ligne
+
+Chaque envoi sur `main` lance les tests, puis publie le site sur https://jorgo69.github.io/filme-moi/. Dans les réglages du dépôt, **Pages → Source** doit être sur **GitHub Actions**.
+
+## Lancer
+
+```bash
+npm install
+npm run dev
+```
+
+Ouvre `https://localhost:5443` sur l'ordi. Le certificat est local : le navigateur affiche un avertissement, normal pendant le développement. Si un pare-feu est actif, autorise le port 5443 sur ton réseau local.
+
+| Commande | Rôle |
+|---|---|
+| `npm run types` | Vérifie les types |
+| `npm test` | Tests rapides |
+| `npm run test:e2e` | Essai complet (internet nécessaire) |
+| `npm run build` | Prépare le site dans `dist/` |
+
+## Contribuer
+
+Toute aide est la bienvenue, en français ou en anglais : [CONTRIBUTING.fr.md](CONTRIBUTING.fr.md) explique comment installer, tester et proposer un changement ; [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explique le fonctionnement.
+
+## Fichiers
+
+| Fichier | Rôle | Auteur | Date |
+|---|---|---|---|
+| `docs/` | Fonctionnement du code | Ibra Le Jorgo | 28/12/2026 |
+| `.github/` | Tests et publication automatiques, modèles d'issues | Ibra Le Jorgo | 28/12/2026 |
+| `src/` | Le code du site | Ibra Le Jorgo | 28/12/2026 |
+| `tests/` | Les tests | Ibra Le Jorgo | 28/12/2026 |
+| `index.html` | Page unique | Ibra Le Jorgo | 28/12/2026 |
+| `vite.config.ts` | Site, HTTPS local et tests | Ibra Le Jorgo | 28/12/2026 |
+| `playwright.config.ts` | Essai complet | Ibra Le Jorgo | 28/12/2026 |
+
+## Étapes
+
+- [x] 1. QR code, image et son en direct, plein écran
+- [x] 2. Deux appareils égaux, lien à copier, son seul
+- [x] 3. Choix du son : un appareil, l'autre, les deux ou aucun
+- [x] 4. Enregistrement vidéo et audio, depuis les deux côtés
+- [x] 5. Photo
+- [x] 6. Texte à lire pendant qu'on filme
+- [x] 7. Mise en ligne
+- [ ] 8. Lien OBS, PWA, traitement d'image
+
+## Licence
+
+[MIT](LICENSE), Ibra Le Jorgo
