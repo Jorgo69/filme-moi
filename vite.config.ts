@@ -5,7 +5,7 @@
  * @ Description: Configuration de Vite : HTTPS local, accès par le wifi et tests unitaires
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:46
+ * @ Modified time: Lundi 28 Décembre 2026 19:58
  */
 import { networkInterfaces } from 'node:os';
 import basicSsl from '@vitejs/plugin-basic-ssl';
@@ -13,6 +13,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { offline } from './build/offline.ts';
 
 // Port fixe : la règle du pare-feu ne doit pas changer à chaque lancement
 const PORT = 5443;
@@ -41,6 +42,9 @@ const ALLOWED = [
   'media-src blob:',
   // Les relais publics qui aident les deux appareils à se trouver
   'connect-src wss:',
+  // L'installation comme application, et l'ouverture sans internet
+  "manifest-src 'self'",
+  "worker-src 'self'",
   "base-uri 'none'",
   "form-action 'none'",
 ].join('; ');
@@ -65,7 +69,7 @@ export default defineConfig(({ command }) => {
   return {
     // Chemins relatifs : le site marche aussi dans un sous-dossier (GitHub Pages)
     base: './',
-    plugins: [vue(), tailwindcss(), basicSsl(), protectPage()],
+    plugins: [vue(), tailwindcss(), basicSsl(), protectPage(), offline()],
     define: { __LAN_ORIGIN__: JSON.stringify(address ? `https://${address}:${PORT}` : null) },
     server: {
       host: true,

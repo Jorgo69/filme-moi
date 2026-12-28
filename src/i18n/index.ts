@@ -5,7 +5,7 @@
  * @ Description: Textes en français et en anglais, choisis selon le navigateur
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 18:48
+ * @ Modified time: Lundi 28 Décembre 2026 19:58
  */
 import type { LinkProblem } from '../link/link';
 import type { MediaProblem } from '../media/media';
@@ -21,6 +21,8 @@ const en = {
   copied: 'Link copied',
   copyFailed: 'Copy failed. Scan the code instead.',
   privacy: 'Picture and sound go straight from one device to the other. Nothing is stored, except what you record and the OBS link if you use it. Public services help them find each other: they see your internet address, never the picture or the sound.',
+  install: 'Install the app',
+  installByHand: 'To install the app: press “Share”, then “Add to Home Screen”.',
   waiting: 'Waiting for the other device',
   linked: 'Device connected',
   live: 'Live',
@@ -121,6 +123,8 @@ const fr: Texts = {
   copied: 'Lien copié',
   copyFailed: 'La copie a échoué. Scanne le code.',
   privacy: 'L’image et le son vont directement d’un appareil à l’autre. Rien n’est gardé, sauf tes enregistrements et le lien OBS si tu t’en sers. Des services publics les aident à se trouver : ils voient ton adresse internet, jamais l’image ni le son.',
+  install: 'Installer l’application',
+  installByHand: 'Pour installer l’application : appuie sur « Partager », puis « Sur l’écran d’accueil ».',
   waiting: 'En attente de l’autre appareil',
   linked: 'Appareil relié',
   live: 'En direct',

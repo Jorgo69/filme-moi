@@ -2,7 +2,7 @@
 
 [English](README.md) · **[Ouvrir l'application](https://jorgo69.github.io/filme-moi/)**
 
-Utilise un autre appareil comme caméra ou comme micro, dans le navigateur. Deux ordis, deux téléphones, ou un de chaque. Rien à installer, aucun compte.
+Utilise un autre appareil comme caméra ou comme micro, dans le navigateur. Deux ordis, deux téléphones, ou un de chaque. Aucun compte, et rien d'obligatoire à installer.
 
 1. Ouvre la page sur l'appareil qui affiche : un QR code et un lien apparaissent.
 2. Scanne le code, ou ouvre le lien, sur l'autre appareil.
@@ -31,6 +31,15 @@ caméra → compression  ── WebRTC ──→  image → (traitements) → é
 - Une vidéo, un son ou une photo reste dans la page jusqu'à ce que tu appuies sur « Sauver ». Fermer la page avant le fait perdre.
 - Le texte à lire reste dans la page : il disparaît si on recharge l'appareil qui affiche.
 - Pendant le développement, recharge la page pour voir un changement : la mise à jour automatique est coupée pour ne pas perdre de vidéo.
+
+## Installer comme une application
+
+Facultatif : ajoute une icône et ouvre sans les barres du navigateur.
+
+- **Chrome, Edge, Brave :** appuie sur « Installer l'application » sur l'accueil.
+- **iPhone, iPad :** appuie sur « Partager », puis « Sur l'écran d'accueil ».
+
+L'application s'ouvre sans internet, mais il en faut un court instant pour relier deux appareils.
 
 ## Utiliser l'image dans OBS
 
@@ -71,6 +80,8 @@ Toute aide est la bienvenue, en français ou en anglais : [CONTRIBUTING.fr.md](C
 | `docs/` | Fonctionnement du code | Ibra Le Jorgo | 28/12/2026 |
 | `.github/` | Tests et publication automatiques, modèles d'issues | Ibra Le Jorgo | 28/12/2026 |
 | `src/` | Le code du site | Ibra Le Jorgo | 28/12/2026 |
+| `public/` | Icônes et fiche de l'application | Ibra Le Jorgo | 28/12/2026 |
+| `build/` | Fabrique l'ouverture sans internet | Ibra Le Jorgo | 28/12/2026 |
 | `tests/` | Les tests | Ibra Le Jorgo | 28/12/2026 |
 | `index.html` | Page unique | Ibra Le Jorgo | 28/12/2026 |
 | `vite.config.ts` | Site, HTTPS local et tests | Ibra Le Jorgo | 28/12/2026 |
@@ -86,7 +97,7 @@ Toute aide est la bienvenue, en français ou en anglais : [CONTRIBUTING.fr.md](C
 - [x] 6. Texte à lire pendant qu'on filme
 - [x] 7. Mise en ligne
 - [x] 8. Lien OBS
-- [ ] 9. Installation comme une application (PWA)
+- [x] 9. Installation comme une application (PWA)
 - [ ] 10. Traitement d'image : luminosité, zoom, fond
 
 ## Licence

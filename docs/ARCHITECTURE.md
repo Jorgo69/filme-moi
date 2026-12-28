@@ -62,6 +62,13 @@ flowchart LR
 - **It retries alone** (`keepLink.ts`): nobody is there to reload a page inside OBS.
 - **Nothing is written on the OBS page**, not even an error: it would appear in the video. The OBS menu of the viewer shows the state.
 
+## The installed app
+
+- `public/manifest.webmanifest` gives the name and the icons. `src/pwa/useInstall.ts` shows the button when the browser allows it.
+- `build/sw.js` keeps a copy of the site, only used without internet. **The page always comes from the network first**, so two devices run the same version, and an update never reloads an open page.
+- The address of a page is never stored: it can contain the secret.
+- It does not run with `npm run dev`. To try it: `npm run build && npx vite preview`.
+
 ## Folders
 
 | Folder | Role | Depends on |
@@ -70,7 +77,10 @@ flowchart LR
 | `src/media/` | Camera, microphone, recording, photo | The browser only |
 | `src/pages/` | The two pages and their logic: joins the link and the media | Everything |
 | `src/components/` | Buttons, menus, badges. No network, no camera | `i18n` |
+| `src/pwa/` | Installing as an app | The browser only |
 | `src/i18n/` | All texts, in English and French | Nothing |
+| `public/` | Icons and app manifest, copied as they are | |
+| `build/` | Makes `sw.js` during the build | |
 | `tests/unit/` | Fast tests with fake cameras | |
 | `tests/e2e/` | Two real pages connected to each other | |
 

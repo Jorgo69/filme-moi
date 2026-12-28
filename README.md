@@ -2,7 +2,7 @@
 
 [Français](README.fr.md) · **[Open the app](https://jorgo69.github.io/filme-moi/)**
 
-Use another device as a camera or a microphone, in the browser. Two computers, two phones, or one of each. Nothing to install, no account.
+Use another device as a camera or a microphone, in the browser. Two computers, two phones, or one of each. No account, and nothing you must install.
 
 ![Home page: a QR code to connect the other device](docs/home.png)
 
@@ -17,6 +17,7 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 - Recording and photos, started from either device, saved as files
 - The picture and the sound in OBS, with a link to paste once
 - A text to read while filming, scrolling at reading speed, never in the video
+- Can be installed as an app, on a phone or a computer
 - English and French
 
 ## Privacy
@@ -33,6 +34,15 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 - Made for two devices on the same Wi-Fi. Elsewhere, some networks block the direct link.
 - OBS receives the picture from the page that shows it: keep that page open. The OBS button appears on wide screens only.
 - A recording or a photo stays in the page until you press "Save". Closing the page before loses it.
+
+## Install it as an app
+
+Optional: it adds an icon and opens without the browser bars.
+
+- **Chrome, Edge, Brave:** press "Install the app" on the home page.
+- **iPhone, iPad:** press "Share", then "Add to Home Screen".
+
+The app opens without internet, but connecting two devices still needs it for a moment.
 
 ## Use it in OBS
 
@@ -68,7 +78,7 @@ Help is welcome, in English or in French.
 - [x] Recording and photos
 - [x] Text to read while filming
 - [x] A link to use the picture in OBS
-- [ ] Install as an app (PWA)
+- [x] Install as an app (PWA)
 - [ ] Picture settings: brightness, zoom, background
 
 ## License

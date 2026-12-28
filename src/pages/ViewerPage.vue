@@ -5,12 +5,13 @@
   @ Description: Page de l'appareil qui affiche : invitation, puis direct
   @ Modified by: Ibra Le Jorgo
   @ Email: 99897800+Jorgo69@users.noreply.github.com
-  @ Modified time: Lundi 28 Décembre 2026 18:41
+  @ Modified time: Lundi 28 Décembre 2026 19:58
 -->
 <script setup lang="ts">
 import { Maximize, Volume2, VolumeX } from '../components/icons';
 import { computed, ref } from 'vue';
 import CopyLink from '../components/CopyLink.vue';
+import InstallApp from '../components/InstallApp.vue';
 import LiveControls from '../components/LiveControls.vue';
 import ObsMenu from '../components/ObsMenu.vue';
 import PhotoFlash from '../components/PhotoFlash.vue';
@@ -25,9 +26,11 @@ import VideoStage from '../components/VideoStage.vue';
 import { liveLabel, t } from '../i18n';
 import { useClock } from '../media/useClock';
 import { useLevel } from '../media/useLevel';
+import { useInstall } from '../pwa/useInstall';
 import { useViewer } from './useViewer';
 
 const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, obs, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
+const { way: installWay, install } = useInstall();
 const stage = ref<HTMLElement | null>(null);
 
 // Muet au départ : les deux appareils sont souvent côte à côte, le son sifflerait
@@ -72,6 +75,7 @@ function toggleFullscreen(): void {
         </li>
       </ol>
       <p class="mt-8 max-w-prose text-muted">{{ t.privacy }}</p>
+      <InstallApp class="mt-8" :way="installWay" @install="install" />
       <p v-if="problem" role="alert" class="mt-6 text-danger">{{ t.problems[problem] }}</p>
     </section>
     <!-- Sur téléphone le code passe en premier : l'autre appareil doit pouvoir le scanner sans défiler -->

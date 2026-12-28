@@ -27,6 +27,7 @@ Les deux pages et leur logique.
 - **28/12/2026** : photo.
 - **28/12/2026** : texte à lire.
 - **28/12/2026** : lien OBS.
+- **28/12/2026** : bouton « Installer » sur l’accueil.
 
 ## Décisions
 

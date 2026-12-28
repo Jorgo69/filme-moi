@@ -5,7 +5,7 @@
  * @ Description: Test complet dans un vrai navigateur, avec une fausse caméra
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:46
+ * @ Modified time: Lundi 28 Décembre 2026 20:05
  */
 import { defineConfig } from '@playwright/test';
 
@@ -26,7 +26,8 @@ export default defineConfig({
     ignoreHTTPSErrors: true,
     launchOptions: {
       ...(executablePath ? { executablePath } : {}),
-      args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
+      // Le dernier : sans lui, le certificat local empêche d'installer sw.js, même avec « ignoreHTTPSErrors »
+      args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--ignore-certificate-errors'],
     },
   },
   // On teste le site construit, comme en ligne, sans gêner celui lancé par « npm run dev »

@@ -14,12 +14,14 @@ Le code du site : une seule page, qui affiche ou filme selon le lien.
 | `media/` | Caméra et micro de l'appareil | Ibra Le Jorgo | 28/12/2026 |
 | `pages/` | Les deux pages et leur logique | Ibra Le Jorgo | 28/12/2026 |
 | `components/` | Design system | Ibra Le Jorgo | 28/12/2026 |
+| `pwa/` | Installation comme une application | Ibra Le Jorgo | 28/12/2026 |
 | `i18n/` | Textes français et anglais | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
 - **28/12/2026** : étape 1, QR code, image et son en direct, plein écran.
 - **28/12/2026** : base commune, deux appareils égaux au lieu de « ordi » et « téléphone ».
+- **28/12/2026** : installation comme une application.
 
 ## Décisions
 
