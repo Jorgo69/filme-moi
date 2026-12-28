@@ -5,13 +5,14 @@
   @ Description: Page de l'appareil qui affiche : invitation, puis direct
   @ Modified by: Ibra Le Jorgo
   @ Email: 99897800+Jorgo69@users.noreply.github.com
-  @ Modified time: Lundi 28 Décembre 2026 19:58
+  @ Modified time: Lundi 28 Décembre 2026 20:45
 -->
 <script setup lang="ts">
 import { Maximize, Volume2, VolumeX } from '../components/icons';
 import { computed, ref } from 'vue';
 import CopyLink from '../components/CopyLink.vue';
 import InstallApp from '../components/InstallApp.vue';
+import LanguageSelect from '../components/LanguageSelect.vue';
 import LiveControls from '../components/LiveControls.vue';
 import ObsMenu from '../components/ObsMenu.vue';
 import PhotoFlash from '../components/PhotoFlash.vue';
@@ -29,7 +30,7 @@ import { useLevel } from '../media/useLevel';
 import { useInstall } from '../pwa/useInstall';
 import { useViewer } from './useViewer';
 
-const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, obs, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
+const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, picture, obs, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
 const { way: installWay, install } = useInstall();
 const stage = ref<HTMLElement | null>(null);
 
@@ -44,6 +45,7 @@ const live = computed(() => status.value === 'live');
 const label = computed(() => (live.value ? liveLabel(t, filming.value, choice.value) : t.linked));
 
 const { recording } = recorder;
+const { look } = picture;
 const promptShown = prompt.shown;
 const takeList = takes.list;
 const recTime = useClock(recorder.startedAt);
@@ -67,7 +69,10 @@ function toggleFullscreen(): void {
     <section>
       <!-- Liaison coupée : les enregistrements restent là, à sauver -->
       <TakeList v-if="takeList.length > 0" class="mb-8" :takes="takeList" @save="takes.markSaved" @remove="takes.remove" />
-      <StatusBadge :label="t.waiting" />
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <StatusBadge :label="t.waiting" />
+        <LanguageSelect />
+      </div>
       <h1 class="mt-6 text-3xl leading-tight font-semibold text-balance md:text-5xl">{{ t.tagline }}</h1>
       <ol class="mt-8 grid gap-3 text-lg">
         <li v-for="(step, index) in t.steps" :key="step" class="flex gap-4">
@@ -87,14 +92,14 @@ function toggleFullscreen(): void {
 
   <main v-else ref="stage" class="relative h-dvh bg-black">
     <!-- La vidéo reste en place sans image : c'est elle qui joue le son -->
-    <VideoStage :stream="stream" :muted="muted" />
+    <VideoStage :stream="stream" :muted="muted" :look="look" />
     <SoundStage v-if="live && !filming" :mic="choice !== 'none'" />
     <p v-if="!live" class="absolute inset-0 grid place-items-center p-8 text-center text-lg text-muted">{{ t.opening }}</p>
 
     <PhotoFlash :count="photoCount" />
     <div class="absolute inset-x-5 top-5 grid gap-3 sm:right-auto sm:w-80">
       <div class="flex flex-wrap gap-2">
-        <StatusBadge class="shrink-0" :label="label" :live="live" />
+        <StatusBadge :label="label" :live="live" />
         <RecBadge v-if="recTime" :time="recTime" />
       </div>
       <!-- Grand écran : à côté des badges, au milieu en haut, près de la caméra -->
@@ -108,6 +113,7 @@ function toggleFullscreen(): void {
         :choice="choice"
         :can-flip="canFlip"
         :prompt="prompt"
+        :picture="picture"
         :recording="recording"
         :level-here="levelHere"
         :level-there="levelThere"

@@ -3,6 +3,9 @@
   @ Email: 99897800+Jorgo69@users.noreply.github.com
   @ Create Time: Lundi 28 Décembre 2026 17:24
   @ Description: Écrire le texte à lire, choisir où il s'affiche, régler et lancer
+  @ Modified by: Ibra Le Jorgo
+  @ Email: 99897800+Jorgo69@users.noreply.github.com
+  @ Modified time: Lundi 28 Décembre 2026 20:45
 -->
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
@@ -12,6 +15,7 @@ import type { usePrompt } from '../pages/usePrompt';
 import { SOUND_CHOICES } from '../pages/useSound';
 import { Pause, Play, RotateCcw, ScrollText } from './icons';
 import UiMenu from './UiMenu.vue';
+import UiRange from './UiRange.vue';
 
 const props = defineProps<{ control: ReturnType<typeof usePrompt> }>();
 const { prompt, where, setWhere, update, toggle, restart } = props.control;
@@ -33,9 +37,6 @@ function show(): void {
     place: prompt.value.place === 'none' ? 'source' : prompt.value.place,
   });
 }
-
-/** Lit la valeur d'un curseur. */
-const valueOf = (event: Event): number => Number((event.target as HTMLInputElement).value);
 </script>
 
 <template>
@@ -78,14 +79,8 @@ const valueOf = (event: Event): number => Number((event.target as HTMLInputEleme
         </button>
       </div>
 
-      <label class="grid gap-1 px-2 text-sm text-muted">
-        {{ t.promptSpeed }}
-        <input type="range" class="accent-accent" step="10" :min="PROMPT_SPEED.min" :max="PROMPT_SPEED.max" :value="prompt.speed" @change="update({ speed: valueOf($event) })" />
-      </label>
-      <label class="grid gap-1 px-2 text-sm text-muted">
-        {{ t.promptSize }}
-        <input type="range" class="accent-accent" step="4" :min="PROMPT_SIZE.min" :max="PROMPT_SIZE.max" :value="prompt.size" @change="update({ size: valueOf($event) })" />
-      </label>
+      <UiRange :label="t.promptSpeed" :value="prompt.speed" v-bind="PROMPT_SPEED" :step="10" @change="update({ speed: $event })" />
+      <UiRange :label="t.promptSize" :value="prompt.size" v-bind="PROMPT_SIZE" :step="4" @change="update({ size: $event })" />
       <p class="px-2 text-sm text-muted">{{ t.promptNotRecorded }}</p>
     </template>
   </UiMenu>

@@ -10,6 +10,8 @@ import { clock, fileName, pickFormat } from '../../src/media/recording';
 import { useClock } from '../../src/media/useClock';
 import { useRecorder } from '../../src/media/useRecorder';
 import { useTakes } from '../../src/media/useTakes';
+import { type Look, NEUTRAL } from '../../src/media/look';
+import * as painters from '../../src/media/painter';
 import { FakeTrack } from './fakes';
 
 /** Faux flux qui peut aussi prévenir d'une nouvelle piste. */
@@ -67,7 +69,7 @@ afterEach(() => {
 
 /** Prépare un enregistreur branché sur un direct. */
 function setup(stream: LiveStream | null = live('video', 'audio')) {
-  const input = { stream: shallowRef(stream), own: shallowRef<LiveStream | null>(null), filming: ref(true) };
+  const input = { stream: shallowRef(stream), own: shallowRef<LiveStream | null>(null), filming: ref(true), look: shallowRef<Look>(NEUTRAL) };
   const scope = effectScope();
   scopes.push(scope);
   return scope.run(() => {
@@ -184,6 +186,27 @@ describe('useRecorder', () => {
     await recorder.start();
     FakeRecorder.all[0]!.stop();
     expect([recorder.recording.value, takes.list.value.length, recorder.problem.value]).toEqual([false, 1, 'failed']);
+  });
+
+  it('redraws the picture only once it is adjusted, then keeps one file', async () => {
+    const painted = new FakeTrack('video');
+    const close = vi.fn();
+    const open = vi.spyOn(painters, 'openPainter').mockReturnValue({ track: painted as never, close });
+    const { recorder, look, takes } = setup();
+    await recorder.start();
+    expect(open).not.toHaveBeenCalled();
+    for (const zoom of [2, 3, 1]) {
+      look.value = { ...NEUTRAL, zoom };
+      await settle();
+    }
+    // Un fichier avant le réglage, un après ; revenir à la normale n'en crée pas un troisième
+    expect([FakeRecorder.all.length, open.mock.calls.length]).toEqual([2, 1]);
+    expect(FakeRecorder.all[1]!.stream.tracks[0]).toBe(painted);
+    recorder.stop();
+    expect([takes.list.value.length, close.mock.calls.length]).toEqual([2, 1]);
+    // Le suivant repart de l'image d'origine
+    await recorder.start();
+    expect(open).toHaveBeenCalledOnce();
   });
 
   it('explains a browser that cannot record', async () => {

@@ -3,12 +3,17 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 18:40
  * @ Description: Renvoie l'image et le son vers OBS, par une liaison séparée qui permet seulement de regarder
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import { computed, onScopeDispose, readonly, ref, type Ref, shallowRef, watch } from 'vue';
 import { createInvite, type Invite, inviteCode, inviteUrl, readCode } from '../link/invite';
 import { type KeptLink, keepLink } from '../link/keepLink';
 import type { LinkProblem } from '../link/link';
 import type { Camera } from '../link/messages';
+import type { Look } from '../media/look';
+import { withStorage } from '../storage';
 
 // Le lien reste le même d'une fois à l'autre : on le colle une seule fois dans OBS
 const STORAGE_KEY = 'filme-moi:obs';
@@ -20,20 +25,8 @@ interface ObsInput {
   /** Le micro de cet appareil. */
   own: Readonly<Ref<MediaStream | null>>;
   camera: Readonly<Ref<Camera>>;
-}
-
-/**
- * Lit ou change le lien gardé. Le navigateur peut interdire le stockage :
- * le lien marche alors quand même, mais change à chaque visite.
- * @param change - ce qu'on fait avec le stockage
- * @returns le résultat, ou null si c'est interdit
- */
-function withStorage<T>(change: (storage: Storage) => T): T | null {
-  try {
-    return change(window.localStorage);
-  } catch {
-    return null;
-  }
+  /** Les réglages de l'image : OBS les applique lui-même. */
+  look: Readonly<Ref<Look>>;
 }
 
 /**
@@ -43,7 +36,7 @@ function withStorage<T>(change: (storage: Storage) => T): T | null {
  * @param input - ce que cet appareil reçoit et son propre micro
  * @returns l'état et les actions du menu OBS
  */
-export function useObs({ stream, own, camera }: ObsInput) {
+export function useObs({ stream, own, camera, look }: ObsInput) {
   const invite = shallowRef<Invite | null>(readCode(withStorage((storage) => storage.getItem(STORAGE_KEY)) ?? ''));
   const connected = ref(false);
   const problem = ref<LinkProblem | null>(null);
@@ -61,6 +54,7 @@ export function useObs({ stream, own, camera }: ObsInput) {
     // Un envoi raté veut dire que la liaison vient de couper : onLeave s'en occupe
     const quiet = (sending: Promise<void>): void => void sending.catch(() => undefined);
     quiet(link.send(stream.value ? { type: 'state', camera: camera.value, mic: true, canFlip: false } : { type: 'idle' }));
+    quiet(link.send({ type: 'picture', ...look.value, version: 0 }));
     for (const old of sent) if (!wanted.includes(old)) link.removeStream(old);
     // Trystero ajoute ou retire seulement les pistes qui ont changé
     for (const one of wanted) quiet(link.sendStream(one));
@@ -127,6 +121,10 @@ export function useObs({ stream, own, camera }: ObsInput) {
     },
     { immediate: true },
   );
+  // Seulement les réglages : les flux n'ont pas bougé
+  watch(look, () => {
+    if (connected.value) kept?.current()?.send({ type: 'picture', ...look.value, version: 0 }).catch(() => undefined);
+  });
   // Une piste peut arriver ou partir sans que le flux lui-même change
   watch(
     stream,

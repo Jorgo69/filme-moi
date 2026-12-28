@@ -5,18 +5,19 @@
  * @ Description: Logique de l'appareil qui affiche : attendre l'autre, recevoir, commander
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 18:41
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import { computed, onScopeDispose, readonly, ref, shallowRef, watch } from 'vue';
 import { createInvite, inviteUrl } from '../link/invite';
 import { type LinkProblem, openLink } from '../link/link';
 import type { Camera } from '../link/messages';
-import { readPhoto } from '../media/photo';
+import { adjustPhoto, readPhoto } from '../media/photo';
 import { useOwnMic } from '../media/useOwnMic';
 import { useRecorder } from '../media/useRecorder';
 import { useTakes } from '../media/useTakes';
 import { useWakeLock } from '../media/useWakeLock';
 import { useObs } from './useObs';
+import { usePicture } from './usePicture';
 import { usePrompt } from './usePrompt';
 import { useSound } from './useSound';
 
@@ -40,11 +41,12 @@ export function useViewer() {
   const own = useOwnMic(sendState);
   const filming = computed(() => camera.value !== 'off');
   const takes = useTakes(() => recorder.recording.value);
-  const recorder = useRecorder({ stream, own: own.stream, filming, onFile: takes.add });
+  const picture = usePicture('viewer', ask);
+  const recorder = useRecorder({ stream, own: own.stream, filming, look: picture.look, onFile: takes.add });
   // Compte les photos reçues : chaque nouvelle photo fait un flash
   const photoCount = ref(0);
   const prompt = usePrompt('viewer', ask);
-  const obs = useObs({ stream, own: own.stream, camera });
+  const obs = useObs({ stream, own: own.stream, camera, look: picture.look });
   const wakeLock = useWakeLock(() => recorder.recording.value);
 
   const link = openLink(invite, {
@@ -53,6 +55,7 @@ export function useViewer() {
       status.value = 'linked';
       sendState();
       prompt.sync();
+      picture.sync();
     },
     onLeave: () => pause('waiting'),
     onStream: (received) => {
@@ -63,6 +66,8 @@ export function useViewer() {
       // Deux demandes sont acceptées ici : le micro de cet appareil, et l'enregistrement
       if (message.type === 'mic') own.obey(message.on);
       if (message.type === 'prompt') prompt.receive(message);
+      if (message.type === 'picture') picture.receive(message);
+      if (message.type === 'lens') picture.setLens(message.zoom);
       if (message.type === 'record') record(message.on);
       if (message.type === 'idle') pause('linked');
       if (message.type !== 'state') return;
@@ -74,7 +79,8 @@ export function useViewer() {
       const file = readPhoto(data);
       if (!file) return;
       photoCount.value += 1;
-      takes.add({ file, kind: 'photo', seconds: null, date: new Date() });
+      const date = new Date();
+      void adjustPhoto(file, picture.look.value).then((adjusted) => takes.add({ file: adjusted, kind: 'photo', seconds: null, date }));
     },
     onProblem: (value) => {
       problem.value = value;
@@ -88,6 +94,7 @@ export function useViewer() {
   function pause(next: 'linked' | 'waiting'): void {
     stream.value = null;
     status.value = next;
+    picture.setLens(1);
     own.reset();
   }
 
@@ -147,6 +154,7 @@ export function useViewer() {
     recorder,
     takes,
     prompt,
+    picture,
     obs,
     photoCount: readonly(photoCount),
     takePhoto: () => ask({ type: 'photo' }),

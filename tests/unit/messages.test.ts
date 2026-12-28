@@ -19,6 +19,8 @@ describe('parseMessage', () => {
     { type: 'record', on: true },
     { type: 'photo' },
     { type: 'mic', on: false },
+    { type: 'picture', brightness: 1.2, contrast: 0.5, zoom: 4, version: 1 },
+    { type: 'lens', zoom: 2 },
   ])('accepts $type', (message) => expect(parseMessage(message)).toEqual(message));
 
   it.each([
@@ -29,5 +31,8 @@ describe('parseMessage', () => {
     { type: 'mic', on: 'yes' },
     { type: 'camera', to: 'left' },
     { type: 'mic', on: true, extra: 1 },
+    { type: 'picture', brightness: 9, contrast: 1, zoom: 1, version: 1 },
+    { type: 'picture', brightness: 1, contrast: 1, zoom: 0, version: 1 },
+    { type: 'lens', zoom: Number.NaN },
   ])('refuses %j', (data) => expect(parseMessage(data)).toBeNull());
 });

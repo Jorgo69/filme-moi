@@ -16,6 +16,11 @@ Ouvre, change et ferme la caméra et le micro de l'appareil.
 | `useClock.ts` | Temps écoulé du voyant REC | Ibra Le Jorgo | 28/12/2026 |
 | `photo.ts` | Prend une photo, vérifie une photo reçue | Ibra Le Jorgo | 28/12/2026 |
 | `useTakes.ts` | Vidéos, sons et photos à sauver | Ibra Le Jorgo | 28/12/2026 |
+| `look.ts` | Luminosité, contraste et zoom, à l’écran et dans un fichier | Ibra Le Jorgo | 28/12/2026 |
+| `painter.ts` | Redessine la vidéo pour l’enregistrer avec ses réglages | Ibra Le Jorgo | 28/12/2026 |
+| `ticker.worker.ts` | Rythme des images, même onglet caché | Ibra Le Jorgo | 28/12/2026 |
+| `lens.ts` | Vrai zoom de la caméra | Ibra Le Jorgo | 28/12/2026 |
+| `useLens.ts` | Suit le zoom voulu | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -24,6 +29,7 @@ Ouvre, change et ferme la caméra et le micro de l'appareil.
 - **28/12/2026** : deux micros, niveau du son, capture séparée de la liaison.
 - **28/12/2026** : enregistrement vidéo et audio.
 - **28/12/2026** : photo ; liste des fichiers séparée de l'enregistrement.
+- **28/12/2026** : luminosité, contraste et zoom.
 
 ## Décisions
 
@@ -36,3 +42,7 @@ Ouvre, change et ferme la caméra et le micro de l'appareil.
 - Sans micro sur l’appareil, on filme sans son au lieu d’échouer.
 - Le bouton avant/arrière apparaît seulement si l’appareil indique le sens de sa caméra.
 - L’ancienne caméra est coupée avant d’ouvrir la nouvelle, sinon Android refuse souvent.
+- **L’image est redessinée seulement pour l’enregistrer, et seulement si un réglage a été touché.** À l’écran et dans OBS, la carte graphique suffit. Le téléphone n’a rien à calculer.
+- **Vrai zoom d’abord**, plus net ; l’écran agrandit seulement ce qui manque.
+- Mélanges de couleurs plutôt que `context.filter`, inconnu de Safari. Écart mesuré avec l’écran : 4 sur 255 au plus.
+- Mesuré sur une puce Intel HD 530 : 30 images/s en 720p, onglet visible ou caché, 0,7 ms par image.

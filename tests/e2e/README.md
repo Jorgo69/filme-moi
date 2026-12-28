@@ -13,6 +13,8 @@ Deux appareils simulés, dans deux sessions séparées (Playwright).
 | `prompt.spec.ts` | Texte écrit sur un appareil, lu sur l’autre | Ibra Le Jorgo | 28/12/2026 |
 | `obs.spec.ts` | Troisième page reliée comme OBS | Ibra Le Jorgo | 28/12/2026 |
 | `install.spec.ts` | Site installable, ouvert sans internet | Ibra Le Jorgo | 28/12/2026 |
+| `picture.spec.ts` | Réglages dans la photo et la vidéo, choix de la langue | Ibra Le Jorgo | 28/12/2026 |
+| `layout.spec.ts` | Aucun bouton caché : petites fenêtres et texte agrandi | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -25,6 +27,7 @@ Deux appareils simulés, dans deux sessions séparées (Playwright).
 - **28/12/2026** : site testé dans un sous-dossier avec sa protection, comme en ligne.
 - **28/12/2026** : 10 essais : ajout d’OBS. Vérifié aussi une fois dans le vrai OBS 33.0.3 (Linux), avec une fausse caméra.
 - **28/12/2026** : 13 essais : ajout de l’installation.
+- **28/12/2026** : 20 essais : ajout des réglages de l’image, des langues et des petites fenêtres.
 
 ## Décisions
 

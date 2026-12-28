@@ -42,6 +42,14 @@ test('OBS reçoit l’image et les sons par son propre lien', async ({ browser }
   await obs.screenshot({ path: 'test-results/obs-image.png', omitBackground: true });
   await expect(obs.getByRole('button')).toHaveCount(0);
 
+  await test.step('les réglages de l’image arrivent dans OBS', async () => {
+    await button(viewer, 'Réglages de l’image').click();
+    await viewer.getByRole('slider', { name: 'Zoom' }).fill('2');
+    await expect(obs.locator('video').first()).toHaveCSS('transform', 'matrix(2, 0, 0, 2, 0, 0)');
+    await button(viewer, 'Remettre à zéro').click();
+    await expect(obs.locator('video').first()).toHaveCSS('transform', 'none');
+  });
+
   await test.step('le micro de l’ordi s’ajoute, puis s’en va', async () => {
     await button(viewer, 'Choisir le son').click();
     await button(viewer, 'Les deux').click();

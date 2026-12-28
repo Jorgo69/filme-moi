@@ -44,7 +44,7 @@ For the last one, install the browser once: `npx playwright install chromium`. G
 - **Respect.** A device may ask the other one to open its camera or microphone; only the person holding it can accept. A change that breaks this is refused.
 - **Nothing on a server.** No account, no tracking, no upload.
 - **Never trust the other device.** Everything received is checked before use.
-- **Both languages.** Every text is in `src/i18n/index.ts`; TypeScript refuses a missing translation. If you only speak one, write the other as well as you can and say so.
+- **Every language.** The texts are in `src/i18n/`, one file per language; TypeScript refuses a missing translation. For a language you do not speak, do your best and say so.
 - **Short files.** Under 300 lines, with a comment above each function saying what it does and why. Existing comments are in French; English is fine for yours.
 - **Folder READMEs.** Add your new file to the README of its folder.
 - **New dependency?** Ask in an issue first.

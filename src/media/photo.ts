@@ -3,7 +3,12 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 17:12
  * @ Description: Prend une photo sur la caméra, et vérifie une photo reçue
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
+import { type Look, isNeutral, paint } from './look';
+
 /** Format de toutes les photos : lisible partout. */
 export const PHOTO_TYPE = 'image/jpeg';
 
@@ -14,6 +19,38 @@ export const PHOTO_MAX_BYTES = 30_000_000;
 const QUALITY = 0.92;
 // Une caméra qui ne donne aucune image ne doit pas bloquer le bouton
 const WAIT_MS = 3000;
+
+/**
+ * Fait un fichier d'un dessin.
+ * @param canvas - le dessin
+ * @returns le JPEG
+ * @throws Error si le navigateur manque de mémoire
+ */
+async function toFile(canvas: HTMLCanvasElement): Promise<Blob> {
+  const file = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, PHOTO_TYPE, QUALITY));
+  if (!file) throw new Error('photo: no file');
+  return file;
+}
+
+/**
+ * Applique à une photo les réglages de l'image.
+ * @param photo - la photo reçue
+ * @param look - les réglages
+ * @returns la photo réglée, ou l'originale si rien n'est à changer ou si ça échoue
+ */
+export async function adjustPhoto(photo: Blob, look: Look): Promise<Blob> {
+  if (isNeutral(look)) return photo;
+  try {
+    const image = await createImageBitmap(photo);
+    const canvas = document.createElement('canvas');
+    paint(canvas.getContext('2d', { alpha: false })!, image, [image.width, image.height], look);
+    image.close();
+    return await toFile(canvas);
+  } catch {
+    // Mieux vaut une photo sans réglage que pas de photo
+    return photo;
+  }
+}
 
 /**
  * Prend une photo directement sur la caméra, avant que l'image soit réduite pour le direct.
@@ -41,9 +78,7 @@ export async function takePhoto(track: MediaStreamTrack): Promise<Uint8Array<Arr
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
     canvas.getContext('2d')?.drawImage(video, 0, 0);
-    const file = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, PHOTO_TYPE, QUALITY));
-    if (!file) throw new Error('photo: no file');
-    return new Uint8Array(await file.arrayBuffer());
+    return new Uint8Array(await (await toFile(canvas)).arrayBuffer());
   } finally {
     // Libère la lecture ; la caméra, elle, continue
     video.srcObject = null;

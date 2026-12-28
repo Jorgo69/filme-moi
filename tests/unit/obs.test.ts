@@ -11,6 +11,7 @@ import type { LinkEvents } from '../../src/link/link';
 import type { Camera } from '../../src/link/messages';
 import { useObs } from '../../src/pages/useObs';
 import { useObsOutput } from '../../src/pages/useObsOutput';
+import { type Look, NEUTRAL } from '../../src/media/look';
 import { fakeStream } from './fakes';
 
 /** Une liaison ouverte par le code testé. */
@@ -36,7 +37,7 @@ const stream = () => Object.assign(new EventTarget(), fakeStream()) as unknown a
 
 /** Prépare l'appareil qui affiche. */
 function setup() {
-  const input = { stream: shallowRef<MediaStream | null>(null), own: shallowRef<MediaStream | null>(null), camera: ref<Camera>('user') };
+  const input = { stream: shallowRef<MediaStream | null>(null), own: shallowRef<MediaStream | null>(null), camera: ref<Camera>('user'), look: shallowRef<Look>(NEUTRAL) };
   const scope = effectScope();
   return { ...input, scope, obs: scope.run(() => useObs(input))! };
 }
@@ -92,10 +93,23 @@ describe('useObs', () => {
     camera.value = 'off';
     await nextTick();
     expect(last().link.sendStream).toHaveBeenCalledWith(mic);
-    expect(last().link.send).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'state', camera: 'off' }));
+    expect(last().link.send).toHaveBeenCalledWith(expect.objectContaining({ type: 'state', camera: 'off' }));
     own.value = null;
     await nextTick();
     expect(last().link.removeStream).toHaveBeenCalledWith(mic);
+  });
+
+  it('sends the picture settings without touching the streams', async () => {
+    const { stream: input, look, obs } = setup();
+    obs.url();
+    input.value = stream();
+    await nextTick();
+    last().events.onJoin();
+    last().link.sendStream.mockClear();
+    look.value = { brightness: 1.2, contrast: 1, zoom: 2 };
+    await nextTick();
+    expect(last().link.send).toHaveBeenLastCalledWith({ type: 'picture', brightness: 1.2, contrast: 1, zoom: 2, version: 0 });
+    expect(last().link.sendStream).not.toHaveBeenCalled();
   });
 
   it('follows a track added to the same stream', async () => {
@@ -118,7 +132,7 @@ describe('useObs', () => {
     input.value = null;
     await nextTick();
     expect(last().link.removeStream).toHaveBeenCalledWith(before);
-    expect(last().link.send).toHaveBeenLastCalledWith({ type: 'idle' });
+    expect(last().link.send).toHaveBeenCalledWith({ type: 'idle' });
     expect(last().link.close).not.toHaveBeenCalled();
   });
 

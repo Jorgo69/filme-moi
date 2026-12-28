@@ -5,7 +5,7 @@
  * @ Description: Messages échangés entre les deux appareils, vérifiés avec Zod
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:24
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import { z } from 'zod';
 
@@ -42,6 +42,24 @@ const promptSchema = z.strictObject({
 /** Le texte à lire et ses réglages, identiques sur les deux appareils. */
 export type Prompt = z.infer<typeof promptSchema>;
 
+/** Limites des réglages de l'image ; 1 = inchangé. */
+export const PICTURE = {
+  brightness: { min: 0.5, max: 1.5 },
+  contrast: { min: 0.5, max: 1.5 },
+  zoom: { min: 1, max: 4 },
+} as const;
+const between = ({ min, max }: { min: number; max: number }) => z.number().min(min).max(max);
+
+const pictureSchema = z.strictObject({
+  brightness: between(PICTURE.brightness),
+  contrast: between(PICTURE.contrast),
+  zoom: between(PICTURE.zoom),
+  version: z.int().nonnegative(),
+});
+
+/** Les réglages de l'image, identiques sur les deux appareils. */
+export type Picture = z.infer<typeof pictureSchema>;
+
 /**
  * Tous les messages possibles. Pour en ajouter un, il suffit d'ajouter une ligne ici.
  * - `state` : l'appareil qui filme dit ce qu'il envoie vraiment
@@ -51,6 +69,8 @@ export type Prompt = z.infer<typeof promptSchema>;
  * - `record` : demande à l'appareil qui affiche d'enregistrer ou d'arrêter
  * - `photo` : demande une photo à l'appareil qui filme
  * - `prompt` : le texte à lire et ses réglages, changés par l'un ou l'autre
+ * - `picture` : luminosité, contraste et zoom, changés par l'un ou l'autre
+ * - `lens` : la part du zoom déjà faite par la caméra
  * - `camera`, `mic` et `stop` : un appareil demande un changement à l'autre
  */
 const messageSchema = z.discriminatedUnion('type', [
@@ -60,6 +80,8 @@ const messageSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('record'), on: z.boolean() }),
   z.strictObject({ type: z.literal('photo') }),
   promptSchema.extend({ type: z.literal('prompt') }),
+  pictureSchema.extend({ type: z.literal('picture') }),
+  z.strictObject({ type: z.literal('lens'), zoom: between(PICTURE.zoom) }),
   z.strictObject({ type: z.literal('camera'), to: cameraSchema }),
   z.strictObject({ type: z.literal('mic'), on: z.boolean() }),
   z.strictObject({ type: z.literal('stop') }),

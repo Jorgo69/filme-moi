@@ -17,6 +17,8 @@ Les deux pages et leur logique.
 | `ObsPage.vue` | Page ouverte dans OBS : image et son seulement | Ibra Le Jorgo | 28/12/2026 |
 | `useObsOutput.ts` | Logique de la page ouverte dans OBS | Ibra Le Jorgo | 28/12/2026 |
 | `useObs.ts` | Renvoie l’image et le son vers OBS | Ibra Le Jorgo | 28/12/2026 |
+| `useShared.ts` | Un réglage identique sur les deux appareils | Ibra Le Jorgo | 28/12/2026 |
+| `usePicture.ts` | Réglages de l’image | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -28,6 +30,7 @@ Les deux pages et leur logique.
 - **28/12/2026** : texte à lire.
 - **28/12/2026** : lien OBS.
 - **28/12/2026** : bouton « Installer » sur l’accueil.
+- **28/12/2026** : réglages de l’image et choix de la langue.
 
 ## Décisions
 

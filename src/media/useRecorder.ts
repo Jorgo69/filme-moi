@@ -3,8 +3,13 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 16:49
  * @ Description: Enregistre ce que l'appareil qui affiche reçoit, avec le son choisi
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import { computed, onScopeDispose, readonly, ref, type Ref, watch } from 'vue';
+import { isNeutral, type Look } from './look';
+import { openPainter, type Painter } from './painter';
 import { type Mixer, openMixer, pickFormat } from './recording';
 import type { NewTake } from './useTakes';
 
@@ -19,6 +24,8 @@ interface RecorderInput {
   own: Readonly<Ref<MediaStream | null>>;
   /** true si l'autre appareil envoie une image. */
   filming: Readonly<Ref<boolean>>;
+  /** Les réglages de l'image. */
+  look: Readonly<Ref<Look>>;
   /** Reçoit chaque fichier terminé. */
   onFile: (take: NewTake) => void;
 }
@@ -27,6 +34,8 @@ interface RecorderInput {
 interface Part {
   recorder: MediaRecorder;
   video: MediaStreamTrack | undefined;
+  // Seulement si l'image a des réglages
+  painter: Painter | null;
 }
 
 // Une netteté proche d'une vidéo de téléphone, environ 45 Mo par minute
@@ -38,10 +47,11 @@ const CHUNK_MS = 1000;
  * Enregistre sur cet appareil. Rien n'est envoyé ailleurs.
  * Un fichier ne peut pas gagner ou perdre l'image en route : si la caméra
  * s'allume ou s'éteint, on ferme le fichier et un autre commence aussitôt.
+ * De même au premier réglage de l'image ; les réglages suivants restent dans le même fichier.
  * @param input - les flux à enregistrer
  * @returns l'état et les actions
  */
-export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
+export function useRecorder({ stream, own, filming, look, onFile }: RecorderInput) {
   // Heure de départ, ou null si rien n'enregistre
   const startedAt = ref<number | null>(null);
   const asked = ref(false);
@@ -49,6 +59,8 @@ export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
 
   let mixer: Mixer | null = null;
   let part: Part | null = null;
+  // Une fois un réglage touché, on redessine jusqu'à la fin : changer encore couperait le fichier
+  let painted = false;
   let starting = false;
   let disposed = false;
 
@@ -67,11 +79,14 @@ export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
     const format = pickFormat(video !== undefined);
     if (!format || !mixer) return false;
 
-    const recorder = new MediaRecorder(new MediaStream([...(video ? [video] : []), mixer.track]), {
+    painted ||= !isNeutral(look.value);
+    const painter = video && painted ? openPainter(video, () => look.value) : null;
+    const picture = painter?.track ?? video;
+    const recorder = new MediaRecorder(new MediaStream([...(picture ? [picture] : []), mixer.track]), {
       mimeType: format,
       videoBitsPerSecond: VIDEO_BITS,
     });
-    const mine: Part = { recorder, video };
+    const mine: Part = { recorder, video, painter };
     const chunks: Blob[] = [];
     const began = Date.now();
 
@@ -79,6 +94,7 @@ export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
       if (event.data.size > 0) chunks.push(event.data);
     });
     recorder.addEventListener('stop', () => {
+      painter?.close();
       // Arrêté sans qu'on le demande : on garde le début et on le dit
       if (part === mine) {
         part = null;
@@ -138,6 +154,7 @@ export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
     }
 
     asked.value = false;
+    painted = false;
     mixer = opened;
     mixer.use([stream.value, own.value]);
     try {
@@ -158,7 +175,8 @@ export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
     }
     if (startedAt.value === null) return;
     mixer?.use([stream.value, own.value]);
-    if (part?.video === currentVideo()) return;
+    const adjusted = part?.video && !part.painter && !isNeutral(look.value);
+    if (part?.video === currentVideo() && !adjusted) return;
     closePart();
     try {
       if (!openPart()) throw new Error('format');
@@ -168,7 +186,7 @@ export function useRecorder({ stream, own, filming, onFile }: RecorderInput) {
     }
   }
 
-  watch([stream, own, filming], follow);
+  watch([stream, own, filming, look], follow);
   // Une piste peut arriver après le flux, sans que le flux lui-même change
   watch(
     stream,

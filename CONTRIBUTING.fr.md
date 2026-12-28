@@ -44,7 +44,7 @@ Pour la dernière, installe le navigateur une fois : `npx playwright install chr
 - **Respect.** Un appareil peut demander à l'autre d'ouvrir sa caméra ou son micro ; seule la personne qui le tient peut accepter. Un changement qui casse ça est refusé.
 - **Rien sur un serveur.** Pas de compte, pas de suivi, pas d'envoi.
 - **Ne jamais faire confiance à l'autre appareil.** Tout ce qui est reçu est vérifié avant usage.
-- **Deux langues.** Tous les textes sont dans `src/i18n/index.ts` ; TypeScript refuse une traduction oubliée. Si tu n'en parles qu'une, fais de ton mieux pour l'autre et dis-le.
+- **Toutes les langues.** Les textes sont dans `src/i18n/`, un fichier par langue ; TypeScript refuse une traduction oubliée. Pour une langue que tu ne parles pas, fais de ton mieux et dis-le.
 - **Fichiers courts.** Moins de 300 lignes, avec un commentaire au-dessus de chaque fonction : ce qu'elle fait et pourquoi. En français ou en anglais.
 - **README des dossiers.** Ajoute ton nouveau fichier au README de son dossier.
 - **Nouvelle dépendance ?** Demande d'abord dans une issue.

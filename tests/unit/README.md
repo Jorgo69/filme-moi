@@ -10,7 +10,8 @@ Tests rapides de la logique (Vitest).
 | `messages.test.ts` | Messages acceptés et refusés | Ibra Le Jorgo | 28/12/2026 |
 | `media.test.ts` | Caméra et erreurs | Ibra Le Jorgo | 28/12/2026 |
 | `link.test.ts` | Réglages de sécurité de la liaison | Ibra Le Jorgo | 28/12/2026 |
-| `pages.test.ts` | Logique des deux pages | Ibra Le Jorgo | 28/12/2026 |
+| `viewer.test.ts` | Logique de l’appareil qui affiche | Ibra Le Jorgo | 28/12/2026 |
+| `source.test.ts` | Logique de l’appareil qui filme | Ibra Le Jorgo | 28/12/2026 |
 | `i18n.test.ts` | Choix de la langue | Ibra Le Jorgo | 28/12/2026 |
 | `fakes.ts` | Fausses pistes et faux flux | Ibra Le Jorgo | 28/12/2026 |
 | `sound.test.ts` | Choix du son, micro et niveau | Ibra Le Jorgo | 28/12/2026 |
@@ -19,6 +20,7 @@ Tests rapides de la logique (Vitest).
 | `prompt.test.ts` | Texte à lire : partage, conflits, défilement | Ibra Le Jorgo | 28/12/2026 |
 | `obs.test.ts` | Lien OBS : secret à part, regarder seulement, nouvel essai | Ibra Le Jorgo | 28/12/2026 |
 | `install.test.ts` | Installation et ouverture sans internet | Ibra Le Jorgo | 28/12/2026 |
+| `picture.test.ts` | Réglages de l’image et zoom de la caméra | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -30,6 +32,7 @@ Tests rapides de la logique (Vitest).
 - **28/12/2026** : 121 tests.
 - **28/12/2026** : 134 tests.
 - **28/12/2026** : 147 tests.
+- **28/12/2026** : 165 tests.
 
 ## Décisions
 

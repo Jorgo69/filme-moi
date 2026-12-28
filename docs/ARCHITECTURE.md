@@ -62,6 +62,12 @@ flowchart LR
 - **It retries alone** (`keepLink.ts`): nobody is there to reload a page inside OBS.
 - **Nothing is written on the OBS page**, not even an error: it would appear in the video. The OBS menu of the viewer shows the state.
 
+## The picture settings
+
+- Both devices share the same values (`usePicture.ts`, message `picture`). The last change wins, like the text to read.
+- The camera zooms if it can (`lens.ts`) and says how much (message `lens`). The screen does the rest.
+- **Screen and OBS:** a CSS filter, done by the graphics card. **Recording:** the picture is redrawn (`painter.ts`), only once a setting was touched. **Photo:** redrawn once. `look.ts` gives the same result everywhere.
+
 ## The installed app
 
 - `public/manifest.webmanifest` gives the name and the icons. `src/pwa/useInstall.ts` shows the button when the browser allows it.
@@ -78,7 +84,7 @@ flowchart LR
 | `src/pages/` | The two pages and their logic: joins the link and the media | Everything |
 | `src/components/` | Buttons, menus, badges. No network, no camera | `i18n` |
 | `src/pwa/` | Installing as an app | The browser only |
-| `src/i18n/` | All texts, in English and French | Nothing |
+| `src/i18n/` | All texts, one file per language | Nothing |
 | `public/` | Icons and app manifest, copied as they are | |
 | `build/` | Makes `sw.js` during the build | |
 | `tests/unit/` | Fast tests with fake cameras | |
@@ -106,4 +112,4 @@ Only `link.ts` knows Trystero. To replace it, change that file alone.
 
 **Add an icon:** one line in `src/components/icons.ts`. Never import the whole library: it is 33 MB.
 
-**Add a language:** copy the `fr` object in `src/i18n/index.ts`, translate it, and choose it in `textsFor`.
+**Add a language:** copy `src/i18n/fr.ts`, translate it, and add one line to `LANGUAGES` in `src/i18n/index.ts`.

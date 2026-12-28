@@ -18,7 +18,8 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 - The picture and the sound in OBS, with a link to paste once
 - A text to read while filming, scrolling at reading speed, never in the video
 - Can be installed as an app, on a phone or a computer
-- English and French
+- Brightness, contrast and zoom, from either device
+- English, French, Spanish and Portuguese
 
 ## Privacy
 
@@ -34,6 +35,10 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 - Made for two devices on the same Wi-Fi. Elsewhere, some networks block the direct link.
 - OBS receives the picture from the page that shows it: keep that page open. The OBS button appears on wide screens only.
 - A recording or a photo stays in the page until you press "Save". Closing the page before loses it.
+
+## Picture settings
+
+The settings apply to the screen, recordings, photos and OBS. The zoom uses the camera itself when it can, which is sharper; otherwise the picture is enlarged. The first change during a recording starts another file; the next ones stay in it.
 
 ## Install it as an app
 
@@ -79,7 +84,8 @@ Help is welcome, in English or in French.
 - [x] Text to read while filming
 - [x] A link to use the picture in OBS
 - [x] Install as an app (PWA)
-- [ ] Picture settings: brightness, zoom, background
+- [x] Picture settings: brightness, contrast, zoom
+- [ ] Background: blurred or plain
 
 ## License
 

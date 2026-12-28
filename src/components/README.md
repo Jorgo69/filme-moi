@@ -26,6 +26,10 @@ Le design system : des composants simples.
 | `PromptView.vue` | Le texte affiché en haut de l’écran | Ibra Le Jorgo | 28/12/2026 |
 | `ObsMenu.vue` | Menu OBS : copier, changer ou effacer le lien | Ibra Le Jorgo | 28/12/2026 |
 | `InstallApp.vue` | Bouton « Installer », ou explication sur iPhone | Ibra Le Jorgo | 28/12/2026 |
+| `LanguageSelect.vue` | Choix de la langue | Ibra Le Jorgo | 28/12/2026 |
+| `PictureMenu.vue` | Menu de l’image | Ibra Le Jorgo | 28/12/2026 |
+| `UiRange.vue` | Curseur avec son nom | Ibra Le Jorgo | 28/12/2026 |
+| `VideoFrame.vue` | Cadre qui colle à l’image | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -37,6 +41,7 @@ Le design system : des composants simples.
 - **28/12/2026** : texte à lire.
 - **28/12/2026** : menu OBS.
 - **28/12/2026** : bouton « Installer ».
+- **28/12/2026** : menu de l’image, choix de la langue. La hauteur des menus suit la place réelle.
 
 ## Décisions
 

@@ -5,16 +5,18 @@
  * @ Description: Logique de l'appareil qui filme : envoyer, garder la liaison, demander l'accord
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 17:24
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import { computed, onScopeDispose, readonly, ref } from 'vue';
 import type { Invite } from '../link/invite';
 import { type Link, type LinkProblem, openLink } from '../link/link';
-import type { Camera, Message } from '../link/messages';
+import { type Camera, type Message, PICTURE } from '../link/messages';
 import { type MediaProblem, toMediaProblem } from '../media/media';
 import { useCapture } from '../media/useCapture';
+import { useLens } from '../media/useLens';
 import { useWakeLock } from '../media/useWakeLock';
 import { usePhoto } from './usePhoto';
+import { usePicture } from './usePicture';
 import { usePrompt } from './usePrompt';
 import { useSound } from './useSound';
 
@@ -57,6 +59,18 @@ export function useSource(invite: Invite) {
     send: (file) => link?.sendPhoto(file),
   });
   const prompt = usePrompt('source', send);
+  const picture = usePicture('source', send);
+  const lens = useLens({
+    camera: () => capture.stream.value?.getVideoTracks()[0],
+    wanted: () => picture.picture.value.zoom,
+    onZoom: (zoom) => {
+      const before = picture.lens.value;
+      const now = Math.min(zoom, PICTURE.zoom.max);
+      picture.setLens(now);
+      // Une caméra sans zoom n'a rien à annoncer
+      if (now !== 1 || before !== 1) send({ type: 'lens', zoom: now });
+    },
+  });
   const wakeLock = useWakeLock(() => capture.stream.value !== null);
 
   /**
@@ -79,6 +93,8 @@ export function useSource(invite: Invite) {
       micAsked.value = false;
     }
     send({ type: 'state', camera: capture.camera.value, mic: capture.mic.value, canFlip: capture.canFlip.value });
+    // Une caméra qui vient de s'ouvrir n'a pas encore de zoom
+    void lens.apply();
   }
 
   /** Envoie les pistes actuelles : Trystero ajoute ou retire seulement ce qui a changé. */
@@ -136,6 +152,7 @@ export function useSource(invite: Invite) {
         joined = true;
         stopReason.value = null;
         prompt.sync();
+        picture.sync();
         if (capture.stream.value) goLive();
         else send({ type: 'idle' });
       },
@@ -179,6 +196,7 @@ export function useSource(invite: Invite) {
    */
   function obey(message: Message): void {
     if (message.type === 'prompt') prompt.receive(message);
+    else if (message.type === 'picture') picture.receive(message);
     else if (message.type === 'viewer') {
       theirMic.value = message.mic;
       recordingSince.value = message.recordedMs === null ? null : Date.now() - message.recordedMs;
@@ -232,6 +250,7 @@ export function useSource(invite: Invite) {
     toggleRecord: () => send({ type: 'record', on: recordingSince.value === null }),
     photo,
     prompt,
+    picture,
     choice: sound.choice,
     choose: sound.choose,
     start,

@@ -32,6 +32,10 @@ caméra → compression  ── WebRTC ──→  image → (traitements) → é
 - Le texte à lire reste dans la page : il disparaît si on recharge l'appareil qui affiche.
 - Pendant le développement, recharge la page pour voir un changement : la mise à jour automatique est coupée pour ne pas perdre de vidéo.
 
+## Régler l'image
+
+La luminosité, le contraste et le zoom se règlent depuis les deux appareils. Ils valent pour l'écran, les vidéos, les photos et OBS. Le zoom utilise la caméra quand elle le permet, c'est plus net ; sinon l'image est agrandie. Le premier réglage pendant un enregistrement ouvre un autre fichier ; les suivants restent dedans.
+
 ## Installer comme une application
 
 Facultatif : ajoute une icône et ouvre sans les barres du navigateur.
@@ -98,7 +102,8 @@ Toute aide est la bienvenue, en français ou en anglais : [CONTRIBUTING.fr.md](C
 - [x] 7. Mise en ligne
 - [x] 8. Lien OBS
 - [x] 9. Installation comme une application (PWA)
-- [ ] 10. Traitement d'image : luminosité, zoom, fond
+- [x] 10. Langues, luminosité, contraste et zoom
+- [ ] 11. Fond : flou ou uni
 
 ## Licence
 
