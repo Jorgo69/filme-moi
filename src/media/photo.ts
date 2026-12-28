@@ -32,18 +32,24 @@ async function toFile(canvas: HTMLCanvasElement): Promise<Blob> {
   return file;
 }
 
+/** Donne la photo avec un autre fond, ou la même si ce n'est pas possible. */
+export type ReplaceBackground = (image: ImageBitmap) => Promise<HTMLCanvasElement | ImageBitmap>;
+
 /**
- * Applique à une photo les réglages de l'image.
+ * Applique à une photo les réglages de l'image, et le nouveau fond s'il y en a un.
  * @param photo - la photo reçue
  * @param look - les réglages
+ * @param replace - change le fond ; absent si le fond reste normal
  * @returns la photo réglée, ou l'originale si rien n'est à changer ou si ça échoue
  */
-export async function adjustPhoto(photo: Blob, look: Look): Promise<Blob> {
-  if (isNeutral(look)) return photo;
+export async function adjustPhoto(photo: Blob, look: Look, replace?: ReplaceBackground): Promise<Blob> {
+  if (isNeutral(look) && !replace) return photo;
   try {
     const image = await createImageBitmap(photo);
     const canvas = document.createElement('canvas');
-    paint(canvas.getContext('2d', { alpha: false })!, image, [image.width, image.height], look);
+    // Le fond d'abord : la silhouette se trouve mieux sur l'image d'origine
+    const picture = replace ? await replace(image) : image;
+    paint(canvas.getContext('2d', { alpha: false })!, picture, [image.width, image.height], look);
     image.close();
     return await toFile(canvas);
   } catch {

@@ -19,6 +19,7 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 - A text to read while filming, scrolling at reading speed, never in the video
 - Can be installed as an app, on a phone or a computer
 - Brightness, contrast and zoom, from either device
+- Background: blurred or one plain color
 - English, French, Spanish and Portuguese
 
 ## Privacy
@@ -39,6 +40,14 @@ Use another device as a camera or a microphone, in the browser. Two computers, t
 ## Picture settings
 
 The settings apply to the screen, recordings, photos and OBS. The zoom uses the camera itself when it can, which is sharper; otherwise the picture is enlarged. The first change during a recording starts another file; the next ones stay in it.
+
+## Change the background
+
+In the picture settings of the device that shows the picture, choose "Blurred" or "Plain". It applies to the screen, recordings, photos and OBS.
+
+- The picture is processed on your device, never sent elsewhere. The tool, about 6 MB, is loaded the first time only if you use it.
+- It needs a graphics card. If the device is too slow, the normal background comes back and a message says so.
+- Edges are not perfect, mostly around hair and moving hands.
 
 ## Install it as an app
 
@@ -85,8 +94,8 @@ Help is welcome, in English or in French.
 - [x] A link to use the picture in OBS
 - [x] Install as an app (PWA)
 - [x] Picture settings: brightness, contrast, zoom
-- [ ] Background: blurred or plain
+- [x] Background: blurred or plain
 
 ## License
 
-[MIT](LICENSE), Ibra Le Jorgo
+[MIT](LICENSE), Ibra Le Jorgo. The background uses MediaPipe, by Google ([Apache 2.0](public/mediapipe-license.txt)).

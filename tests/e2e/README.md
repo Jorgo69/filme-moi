@@ -15,6 +15,7 @@ Deux appareils simulés, dans deux sessions séparées (Playwright).
 | `install.spec.ts` | Site installable, ouvert sans internet | Ibra Le Jorgo | 28/12/2026 |
 | `picture.spec.ts` | Réglages dans la photo et la vidéo, choix de la langue | Ibra Le Jorgo | 28/12/2026 |
 | `layout.spec.ts` | Aucun bouton caché : petites fenêtres et texte agrandi | Ibra Le Jorgo | 28/12/2026 |
+| `background.spec.ts` | Fond changé à l’écran, dans la vidéo et dans OBS | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -28,6 +29,7 @@ Deux appareils simulés, dans deux sessions séparées (Playwright).
 - **28/12/2026** : 10 essais : ajout d’OBS. Vérifié aussi une fois dans le vrai OBS 33.0.3 (Linux), avec une fausse caméra.
 - **28/12/2026** : 13 essais : ajout de l’installation.
 - **28/12/2026** : 20 essais : ajout des réglages de l’image, des langues et des petites fenêtres.
+- **28/12/2026** : 22 essais : ajout du fond.
 
 ## Décisions
 

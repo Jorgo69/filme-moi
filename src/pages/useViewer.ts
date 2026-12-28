@@ -12,6 +12,7 @@ import { createInvite, inviteUrl } from '../link/invite';
 import { type LinkProblem, openLink } from '../link/link';
 import type { Camera } from '../link/messages';
 import { adjustPhoto, readPhoto } from '../media/photo';
+import { useBackground } from '../media/useBackground';
 import { useOwnMic } from '../media/useOwnMic';
 import { useRecorder } from '../media/useRecorder';
 import { useTakes } from '../media/useTakes';
@@ -42,11 +43,12 @@ export function useViewer() {
   const filming = computed(() => camera.value !== 'off');
   const takes = useTakes(() => recorder.recording.value);
   const picture = usePicture('viewer', ask);
-  const recorder = useRecorder({ stream, own: own.stream, filming, look: picture.look, onFile: takes.add });
+  const background = useBackground({ stream, filming });
+  const recorder = useRecorder({ stream: background.shown, own: own.stream, filming, look: picture.look, onFile: takes.add });
   // Compte les photos reçues : chaque nouvelle photo fait un flash
   const photoCount = ref(0);
   const prompt = usePrompt('viewer', ask);
-  const obs = useObs({ stream, own: own.stream, camera, look: picture.look });
+  const obs = useObs({ stream: background.shown, own: own.stream, camera, look: picture.look });
   const wakeLock = useWakeLock(() => recorder.recording.value);
 
   const link = openLink(invite, {
@@ -80,7 +82,7 @@ export function useViewer() {
       if (!file) return;
       photoCount.value += 1;
       const date = new Date();
-      void adjustPhoto(file, picture.look.value).then((adjusted) => takes.add({ file: adjusted, kind: 'photo', seconds: null, date }));
+      void adjustPhoto(file, picture.look.value, background.forPhoto()).then((adjusted) => takes.add({ file: adjusted, kind: 'photo', seconds: null, date }));
     },
     onProblem: (value) => {
       problem.value = value;
@@ -155,6 +157,7 @@ export function useViewer() {
     takes,
     prompt,
     picture,
+    background,
     obs,
     photoCount: readonly(photoCount),
     takePhoto: () => ask({ type: 'photo' }),

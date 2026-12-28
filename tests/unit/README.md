@@ -21,6 +21,7 @@ Tests rapides de la logique (Vitest).
 | `obs.test.ts` | Lien OBS : secret à part, regarder seulement, nouvel essai | Ibra Le Jorgo | 28/12/2026 |
 | `install.test.ts` | Installation et ouverture sans internet | Ibra Le Jorgo | 28/12/2026 |
 | `picture.test.ts` | Réglages de l’image et zoom de la caméra | Ibra Le Jorgo | 28/12/2026 |
+| `background.test.ts` | Choix du fond | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
@@ -33,6 +34,7 @@ Tests rapides de la logique (Vitest).
 - **28/12/2026** : 134 tests.
 - **28/12/2026** : 147 tests.
 - **28/12/2026** : 165 tests.
+- **28/12/2026** : 172 tests.
 
 ## Décisions
 

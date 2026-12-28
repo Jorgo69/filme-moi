@@ -24,6 +24,7 @@
     "test:e2e": "playwright test --workers=1"
   },
   "dependencies": {
+    "@mediapipe/selfie_segmentation": "0.1.1675465747",
     "pulsoicon-vue": "^7.0.0",
     "trystero": "^0.27.0",
     "uqr": "^0.1.3",

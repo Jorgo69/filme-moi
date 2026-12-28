@@ -3,6 +3,9 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 20:30
  * @ Description: Textes en français
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import type { Texts } from './en';
 
@@ -82,6 +85,11 @@ export const fr: Texts = {
   zoom: 'Zoom',
   pictureReset: 'Remettre à zéro',
   pictureNote: 'Vaut aussi pour les vidéos, les photos et OBS.',
+  background: 'Fond',
+  backgrounds: { none: 'Normal', blur: 'Flou', color: 'Uni' },
+  backgroundColor: 'Couleur',
+  backgroundLoading: 'Chargement, seulement la première fois…',
+  backgroundFailed: 'Cet appareil n’arrive pas à changer le fond, ou il est trop lent.',
   takes: 'Enregistrements',
   photo: 'Prendre une photo',
   photoTaken: 'Photo prise',

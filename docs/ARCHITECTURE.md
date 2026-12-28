@@ -67,6 +67,7 @@ flowchart LR
 - Both devices share the same values (`usePicture.ts`, message `picture`). The last change wins, like the text to read.
 - The camera zooms if it can (`lens.ts`) and says how much (message `lens`). The screen does the rest.
 - **Screen and OBS:** a CSS filter, done by the graphics card. **Recording:** the picture is redrawn (`painter.ts`), only once a setting was touched. **Photo:** redrawn once. `look.ts` gives the same result everywhere.
+- **Background:** `useBackground.ts` replaces the received stream by a redrawn one, so the screen, the recording and OBS all get it. The device that shows the picture does the work. `segmenter.ts` finds the person (MediaPipe, loaded only on demand, one image at a time), `cutout.ts` draws the new background, also in photos.
 
 ## The installed app
 

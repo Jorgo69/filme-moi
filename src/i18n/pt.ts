@@ -3,6 +3,9 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 20:30
  * @ Description: Textes en portugais (Brésil)
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import type { Texts } from './en';
 
@@ -82,6 +85,11 @@ export const pt: Texts = {
   zoom: 'Zoom',
   pictureReset: 'Restaurar',
   pictureNote: 'Vale também para os vídeos, as fotos e o OBS.',
+  background: 'Fundo',
+  backgrounds: { none: 'Normal', blur: 'Desfocado', color: 'Liso' },
+  backgroundColor: 'Cor',
+  backgroundLoading: 'Carregando, só na primeira vez…',
+  backgroundFailed: 'Este aparelho não consegue mudar o fundo, ou é lento demais.',
   takes: 'Gravações',
   photo: 'Tirar uma foto',
   photoTaken: 'Foto tirada',

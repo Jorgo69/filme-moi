@@ -11,6 +11,7 @@ Les fichiers copiés tels quels dans le site.
 | `icon-512.png` | Grande icône | Ibra Le Jorgo | 28/12/2026 |
 | `icon-full-512.png` | Icône sans coins ronds : Android la découpe à sa façon | Ibra Le Jorgo | 28/12/2026 |
 | `apple-180.png` | Icône pour iPhone et iPad | Ibra Le Jorgo | 28/12/2026 |
+| `mediapipe-license.txt` | Licence de l’outil du fond, à joindre à ses fichiers | Google (texte), Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 

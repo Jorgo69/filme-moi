@@ -30,7 +30,7 @@ import { useLevel } from '../media/useLevel';
 import { useInstall } from '../pwa/useInstall';
 import { useViewer } from './useViewer';
 
-const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, picture, obs, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
+const { url, status, problem, stream, filming, theirMic, own, recorder, takes, prompt, picture, background, obs, photoCount, takePhoto, choice, choose, canFlip, toggleRecord, toggleCamera, flip, stop } = useViewer();
 const { way: installWay, install } = useInstall();
 const stage = ref<HTMLElement | null>(null);
 
@@ -46,6 +46,7 @@ const label = computed(() => (live.value ? liveLabel(t, filming.value, choice.va
 
 const { recording } = recorder;
 const { look } = picture;
+const { shown } = background;
 const promptShown = prompt.shown;
 const takeList = takes.list;
 const recTime = useClock(recorder.startedAt);
@@ -92,7 +93,7 @@ function toggleFullscreen(): void {
 
   <main v-else ref="stage" class="relative h-dvh bg-black">
     <!-- La vidéo reste en place sans image : c'est elle qui joue le son -->
-    <VideoStage :stream="stream" :muted="muted" :look="look" />
+    <VideoStage :stream="shown" :muted="muted" :look="look" />
     <SoundStage v-if="live && !filming" :mic="choice !== 'none'" />
     <p v-if="!live" class="absolute inset-0 grid place-items-center p-8 text-center text-lg text-muted">{{ t.opening }}</p>
 
@@ -114,6 +115,7 @@ function toggleFullscreen(): void {
         :can-flip="canFlip"
         :prompt="prompt"
         :picture="picture"
+        :background="background"
         :recording="recording"
         :level-here="levelHere"
         :level-there="levelThere"

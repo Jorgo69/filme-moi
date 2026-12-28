@@ -9,8 +9,9 @@
  */
 import { computed, onScopeDispose, readonly, ref, type Ref, watch } from 'vue';
 import { isNeutral, type Look } from './look';
-import { openPainter, type Painter } from './painter';
+import { openPainter } from './painter';
 import { type Mixer, openMixer, pickFormat } from './recording';
+import type { Redrawn } from './redraw';
 import type { NewTake } from './useTakes';
 
 /** `unsupported` : le navigateur ne sait pas enregistrer. `failed` : coupé par une erreur. */
@@ -35,7 +36,7 @@ interface Part {
   recorder: MediaRecorder;
   video: MediaStreamTrack | undefined;
   // Seulement si l'image a des réglages
-  painter: Painter | null;
+  painter: Redrawn | null;
 }
 
 // Une netteté proche d'une vidéo de téléphone, environ 45 Mo par minute

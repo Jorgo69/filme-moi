@@ -3,6 +3,9 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 20:30
  * @ Description: Textes en anglais : le modèle des autres langues
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import type { LinkProblem } from '../link/link';
 import type { MediaProblem } from '../media/media';
@@ -86,6 +89,11 @@ export const en = {
   zoom: 'Zoom',
   pictureReset: 'Reset',
   pictureNote: 'Also applies to recordings, photos and OBS.',
+  background: 'Background',
+  backgrounds: { none: 'Normal', blur: 'Blurred', color: 'Plain' },
+  backgroundColor: 'Color',
+  backgroundLoading: 'Loading, only the first time…',
+  backgroundFailed: 'This device cannot change the background, or is too slow for it.',
   takes: 'Recordings',
   photo: 'Take a photo',
   photoTaken: 'Photo taken',

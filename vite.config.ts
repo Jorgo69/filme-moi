@@ -5,7 +5,7 @@
  * @ Description: Configuration de Vite : HTTPS local, accès par le wifi et tests unitaires
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
- * @ Modified time: Lundi 28 Décembre 2026 19:58
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import { networkInterfaces } from 'node:os';
 import basicSsl from '@vitejs/plugin-basic-ssl';
@@ -35,13 +35,15 @@ function lanAddress(): string | null {
 // Ce que la page a le droit de charger. Tout le reste est bloqué par le navigateur.
 const ALLOWED = [
   "default-src 'none'",
-  "script-src 'self'",
+  // « wasm-unsafe-eval » : le calcul du fond. Il n'autorise pas de code écrit dans la page
+  "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self'",
   // data: l'icône ; blob: les photos, vidéos et sons gardés dans la page
   "img-src 'self' data: blob:",
   'media-src blob:',
   // Les relais publics qui aident les deux appareils à se trouver
-  'connect-src wss:',
+  // « self » : les fichiers du calcul du fond
+  "connect-src 'self' wss:",
   // L'installation comme application, et l'ouverture sans internet
   "manifest-src 'self'",
   "worker-src 'self'",

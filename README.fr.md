@@ -36,6 +36,14 @@ caméra → compression  ── WebRTC ──→  image → (traitements) → é
 
 La luminosité, le contraste et le zoom se règlent depuis les deux appareils. Ils valent pour l'écran, les vidéos, les photos et OBS. Le zoom utilise la caméra quand elle le permet, c'est plus net ; sinon l'image est agrandie. Le premier réglage pendant un enregistrement ouvre un autre fichier ; les suivants restent dedans.
 
+## Changer le fond
+
+Dans les réglages de l'image, sur l'appareil qui affiche, choisis « Flou » ou « Uni ». Cela vaut pour l'écran, les vidéos, les photos et OBS.
+
+- L'image est traitée sur ton appareil, jamais envoyée ailleurs. L'outil, environ 6 Mo, se charge la première fois, seulement si tu t'en sers.
+- Il faut une carte graphique. Si l'appareil est trop lent, le fond normal revient et un message le dit.
+- Les bords ne sont pas parfaits, surtout autour des cheveux et des mains qui bougent.
+
 ## Installer comme une application
 
 Facultatif : ajoute une icône et ouvre sans les barres du navigateur.
@@ -103,8 +111,8 @@ Toute aide est la bienvenue, en français ou en anglais : [CONTRIBUTING.fr.md](C
 - [x] 8. Lien OBS
 - [x] 9. Installation comme une application (PWA)
 - [x] 10. Langues, luminosité, contraste et zoom
-- [ ] 11. Fond : flou ou uni
+- [x] 11. Fond : flou ou uni
 
 ## Licence
 
-[MIT](LICENSE), Ibra Le Jorgo
+[MIT](LICENSE), Ibra Le Jorgo. Le fond utilise MediaPipe, de Google ([Apache 2.0](public/mediapipe-license.txt)).

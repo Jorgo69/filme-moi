@@ -3,6 +3,9 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 16:50
  * @ Description: Gestes communs aux essais : ouvrir un appareil, lire l'état
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 21:00
  */
 import { type Browser, expect, type Page } from '@playwright/test';
 
@@ -10,8 +13,10 @@ export const PHONE = { width: 390, height: 844 };
 export const COMPUTER = { width: 1280, height: 720 };
 
 /** Ouvre une page dans une session séparée, comme un autre appareil. */
-export async function device(browser: Browser, url: string, viewport = COMPUTER): Promise<Page> {
+export async function device(browser: Browser, url: string, viewport = COMPUTER, prepare?: () => void): Promise<Page> {
   const context = await browser.newContext({ locale: 'fr-FR', ignoreHTTPSErrors: true, viewport });
+  // Lancé dans la page avant le site, par exemple pour changer de caméra
+  if (prepare) await context.addInitScript(prepare);
   const page = await context.newPage();
   // Une erreur cachée dans la page doit faire échouer l'essai
   page.on('pageerror', (error) => expect.soft(error.message).toBe(''));

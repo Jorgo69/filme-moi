@@ -3,6 +3,9 @@
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Create Time: Lundi 28 Décembre 2026 20:30
  * @ Description: Textes en espagnol
+ * @ Modified by: Ibra Le Jorgo
+ * @ Email: 99897800+Jorgo69@users.noreply.github.com
+ * @ Modified time: Lundi 28 Décembre 2026 20:45
  */
 import type { Texts } from './en';
 
@@ -82,6 +85,11 @@ export const es: Texts = {
   zoom: 'Zoom',
   pictureReset: 'Restablecer',
   pictureNote: 'También vale para los vídeos, las fotos y OBS.',
+  background: 'Fondo',
+  backgrounds: { none: 'Normal', blur: 'Borroso', color: 'Liso' },
+  backgroundColor: 'Color',
+  backgroundLoading: 'Cargando, solo la primera vez…',
+  backgroundFailed: 'Este dispositivo no puede cambiar el fondo, o es demasiado lento.',
   takes: 'Grabaciones',
   photo: 'Hacer una foto',
   photoTaken: 'Foto hecha',

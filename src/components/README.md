@@ -30,6 +30,7 @@ Le design system : des composants simples.
 | `PictureMenu.vue` | Menu de l’image | Ibra Le Jorgo | 28/12/2026 |
 | `UiRange.vue` | Curseur avec son nom | Ibra Le Jorgo | 28/12/2026 |
 | `VideoFrame.vue` | Cadre qui colle à l’image | Ibra Le Jorgo | 28/12/2026 |
+| `BackgroundChoice.vue` | Choix du fond | Ibra Le Jorgo | 28/12/2026 |
 
 ## Historique
 
