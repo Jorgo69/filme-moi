@@ -30,7 +30,7 @@ defineEmits<{ choose: [choice: SoundChoice] }>();
         type="button"
         :aria-pressed="choice === one"
         :disabled="busy"
-        class="flex min-h-12 items-center justify-between rounded-xl px-4 text-left transition disabled:opacity-60"
+        class="flex min-h-12 items-center justify-between rounded-xl px-4 text-start transition disabled:opacity-60"
         :class="choice === one ? 'bg-accent font-semibold text-ground' : 'hover:bg-line'"
         @click="$emit('choose', one)"
       >

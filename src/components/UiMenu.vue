@@ -57,7 +57,7 @@ onScopeDispose(() => {
       v-if="open"
       :aria-label="title"
       :style="{ maxHeight: `${room}px` }"
-      class="absolute bottom-full left-1/2 z-10 mb-4 grid w-80 max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-3 overflow-y-auto rounded-3xl border border-line bg-surface p-4 text-left"
+      class="absolute bottom-full left-1/2 z-10 mb-4 grid w-80 max-w-[calc(100vw-2rem)] -translate-x-1/2 gap-3 overflow-y-auto rounded-3xl border border-line bg-surface p-4 text-start"
     >
       <h2 class="px-2 font-semibold">{{ title }}</h2>
       <slot />

@@ -7,7 +7,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import { button, device, inviteOf, PHONE, widthOf } from './helpers';
 
-const LANGUAGES = ['en', 'es', 'fr', 'pt'];
+const LANGUAGES = ['ar', 'en', 'es', 'fr', 'pt'];
 // Ordi en petite fenêtre, téléphone debout, couché, et très petit téléphone
 const SIZES = [[1024, 576], [800, 600], [390, 844], [844, 390], [320, 568]] as const;
 
