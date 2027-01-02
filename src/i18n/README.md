@@ -7,6 +7,7 @@ Les textes du site.
 | Fichier | Rôle | Auteur | Date |
 |---|---|---|---|
 | `index.ts` | Choix de la langue, phrases composées | Ibra Le Jorgo | 28/12/2026 |
+| `ar.ts` | Arabe | Karam Rabie | 02/01/2027 |
 | `en.ts` | Anglais, le modèle | Ibra Le Jorgo | 28/12/2026 |
 | `fr.ts` | Français | Ibra Le Jorgo | 28/12/2026 |
 | `es.ts` | Espagnol | Ibra Le Jorgo | 28/12/2026 |
@@ -16,6 +17,7 @@ Les textes du site.
 
 - **28/12/2026** : création.
 - **28/12/2026** : espagnol, portugais, un fichier par langue, et choix de la langue.
+- **02/01/2027** : arabe, lu de droite à gauche (`dir` dans `LANGUAGES`).
 
 ## Décisions
 

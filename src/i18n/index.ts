@@ -6,10 +6,12 @@
  * @ Modified by: Ibra Le Jorgo
  * @ Email: 99897800+Jorgo69@users.noreply.github.com
  * @ Modified time: Lundi 28 Décembre 2026 20:30
+ * @ Modified by: Karam Rabie (Ka2410)
  */
 import { reactive, readonly, ref } from 'vue';
 import type { SoundChoice } from '../pages/useSound';
 import { withStorage } from '../storage';
+import { ar } from './ar';
 import { en, type Texts } from './en';
 import { es } from './es';
 import { fr } from './fr';
@@ -17,11 +19,12 @@ import { pt } from './pt';
 
 /** Les langues, avec leur nom écrit dans la langue elle-même. Pour en ajouter une : un fichier et une ligne ici. */
 export const LANGUAGES = {
-  en: { name: 'English', texts: en },
-  es: { name: 'Español', texts: es },
-  fr: { name: 'Français', texts: fr },
-  pt: { name: 'Português', texts: pt },
-};
+  ar: { name: 'العربية', texts: ar, dir: 'rtl' },
+  en: { name: 'English', texts: en, dir: 'ltr' },
+  es: { name: 'Español', texts: es, dir: 'ltr' },
+  fr: { name: 'Français', texts: fr, dir: 'ltr' },
+  pt: { name: 'Português', texts: pt, dir: 'ltr' },
+} as const;
 export type Language = keyof typeof LANGUAGES;
 
 const STORAGE_KEY = 'filme-moi:language';
@@ -51,8 +54,9 @@ export const t: Texts = reactive({ ...en });
 function show(next: Language): void {
   current.value = next;
   Object.assign(t, LANGUAGES[next].texts);
-  // Pour les lecteurs d'écran
+  // Pour les lecteurs d'écran, et le sens de lecture (l'arabe se lit de droite à gauche)
   document.documentElement.lang = next;
+  document.documentElement.dir = LANGUAGES[next].dir;
 }
 
 /**
